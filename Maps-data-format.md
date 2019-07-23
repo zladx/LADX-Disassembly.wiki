@@ -1,6 +1,6 @@
 This page documents the data format used by Zelda: Link’s Awakening maps.
 
-_Note: this is pretty much a work-in-progress._
+_Note: this is pretty much a work-in-progress. The given binary offsets are valid for the `Legend of Zelda, The - Link's Awakening DX (U) (V1.0) [C][!].gbc` ROM._
 
 # Maps
 
