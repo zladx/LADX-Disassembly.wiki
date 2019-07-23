@@ -13,9 +13,9 @@ Maps are stored as a partial addresses to rooms, in a two-bytes little-indian fo
 Maps are located at:
 
 - `0x24000` (`09:4000`): Overworld map (512 bytes)
-- `0x28000` (`0A:4000`): Indoors A map (dungeons 1-6, plus various caves and houses) (512 bytes)
+- `0x28000` (`0A:4000`): Indoors A map (dungeons 1-6, caves and houses) (512 bytes)
 - `0x2BB77` (`0A:7B77`): Color Dungeon map (64 bytes)
-- `0x2C000` (`0B:4000`): Indoors B map (dungeons 7-8, plus various caves and houses) (512 bytes)
+- `0x2C000` (`0B:4000`): Indoors B map (dungeons 7-8, caves and houses) (512 bytes)
 
 Some rooms may be unused; and some pointers may not point to a valid room.
 
