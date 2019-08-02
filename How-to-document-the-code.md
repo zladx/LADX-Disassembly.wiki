@@ -6,6 +6,52 @@ Of course we can just read the disassembled sources in a text editor, understand
 
 ### Label functions
 
+In the raw disassembly, functions are only referenced by their address. It looks like:
+
+```asm
+func_003_4563::
+    ; This is the function originally located in bank 003, at address 4563
+```
+
+There are a few useful things to do with a raw function address like this:
+
+- Cross-reference it (if it is called from bank 0)
+- Label the function according to its purpose
+- Document the inner workings of the function
+
+#### Cross-reference a function
+
+Functions called from bank 0 are usually called by memory address. Once a new bank is disassembled, by reading the code, we can actually infer that an address stands for a function in a specific bank.
+
+For instance, considering the following code:
+
+```asm
+	; Switch to bank $03
+    ld   a, $03
+    ld   [MBC3SelectBank], a
+    ; Call address 
+    call $4563
+```
+
+This obviously calls the address `$4563` in bank `$03`. So we can cross-reference the function, and rewrite it as:
+
+```asm
+    ld   a, BANK(func_003_4563)
+    ld   [MBC3SelectBank], a
+    call func_003_4563
+```
+
+This is good: now, even if the address of `func_003_4563` changes (or even is moved to another bank), the code will still be compiled correctly.
+
+We can do even better: as calling a function in another bank (a "farcall") is done quite often, macros were written to shorten this sequence. So it can be rewritten as:
+
+```asm
+    callsb func_003_4563
+```
+
+`callsb` is a macro that will expand to exactly the code above (see `macros.asm` for more details).
+
+
 ### Label data blocks
 
 ### Label memory locations
