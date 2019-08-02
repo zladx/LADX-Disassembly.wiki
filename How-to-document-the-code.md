@@ -51,10 +51,23 @@ We can do even better: as calling a function in another bank (a "farcall") is do
 
 `callsb` is a macro that will expand to exactly the code above (see `macros.asm` for more details).
 
+#### Label a function according to its purpose
+
+Gaining a generic understanding of what a function does as a whole (even without understanding the details) is quite useful: we can give it a name, and find it called in other places.
+
+Some methods for understanding the general purpose of a function:
+
+- Change the first instruction of the function to be a `ret` (return), to see what happens when the function is not executed.
+- Use a tool to convert the function to C-like code, and read it (like `awake`; see below)
+- In last resort, read the assembly code
 
 ### Label data blocks
 
+_#TODO_
+
 ### Label memory locations
+
+_#TODO_
 
 ### Label constant values
 
@@ -75,18 +88,6 @@ Here is how to use BGB for reverse-engineering the game:
 2. Open `game.gbc` in the [BGB emulator](http://bgb.bircd.org/).
 3. Open the debugger, and jump to the `0000:0150` address. You'll see a function named `Start`. Notice how BGB knows the name of this function from the debug symbols.
 4. You can now trace the execution of the code, set breakpoints, watchers, edit the memory, etc.
-
-From there **the goal is to pick a function or a memory location, and understand what it does**, so that we can label it in the disassembled code. For this the process usually goes like this:
-
-1. Pick a function instruction (for instance `call label_0A43`)
-2. Understand what is does. For this you can either:
-  - read the assembly,
-  - set a breakpoint, to see when this function is called,
-  - see what memory location it reads or changes,
-  - observe the values changing in the memory viewer while the game runs,
-  - use the debugger to replace the function by a `nop`, and see what change occur in the game
-3. Open the assembly source (`src/code/bank*.asm`) or memory map (`src/constants/*`), and label the code or memory you identified the purpose of.
-4. Rince and repeat.
 
 ### `awake` (for reading the code)
 
