@@ -2,6 +2,17 @@ Disassembling the code is easy, and computers are very good at it. What is diffi
 
 Of course we can just read the disassembled sources in a text editor, understand what the assembly does, and label it accordingly. However this is a slow and difficult process–and, fortunately, there are tools to help us.
 
+**Table of contents**
+
+- What to do
+  - Label functions
+  - Label data blocks
+  - Label memory locations
+  - Label constant values
+- Tools
+  - BGB
+  - awake
+
 ## What to do
 
 ### Label functions
