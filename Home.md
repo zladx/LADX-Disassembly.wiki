@@ -4,7 +4,7 @@ Here are some guides for working with the game's code.
 
 ## Guides
 
-- **[[Reverse-engineering tooling]]**
+- **[[Tooling for reverse-engineering]]**
 - **[[How to document the code]]**
 - **[[How to extract graphics]]**
 
