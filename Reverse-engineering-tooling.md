@@ -1,6 +1,6 @@
-## BGB (for dynamic analysis)
+## BGB
 
-The [BGB emulator](http://bgb.bircd.org/) is a really nice GameBoy emulator, with a nice and complete debugger. It can set breakpoints on code and on memory access, and help you track the execution of the code.
+[BGB](http://bgb.bircd.org/) is a really nice GameBoy emulator, with a powerful debugger. It can set breakpoints on code and on memory access, and help you track the execution of the code.
 
 BGB is originally written for Windows, but it works also well on macOS and Linux using Wine.
 
