@@ -1,6 +1,8 @@
-Disassembling the code is easy, and computers are very good at it. What is difficult is to _label_ the original code, finding the meaning behind of function calls and memory manipulations.
+Disassembling the code is easy, and computers are very good at it.
 
-Of course we can just read the disassembled sources in a text editor, understand what the assembly does, and label it accordingly. However this is a slow and difficult process–and, fortunately, there are tools to help us.
+What is difficult is to **label** and comment the original code, finding the meaning behind of function calls and memory manipulations.
+
+Of course we can just read the disassembled sources in a text editor, understand what the assembly does, and label it accordingly. However this is a slow and difficult process–but, fortunately, there are tools to help us.
 
 **Table of contents**
 
@@ -37,10 +39,10 @@ Functions called from bank 0 are usually called by memory address. Once a new ba
 For instance, considering the following code:
 
 ```asm
-	; Switch to bank $03
+    ; Switch to bank $03
     ld   a, $03
     ld   [MBC3SelectBank], a
-    ; Call address 
+    ; Call function at address $4563
     call $4563
 ```
 
@@ -68,13 +70,31 @@ Gaining a generic understanding of what a function does as a whole (even without
 
 Some methods for understanding the general purpose of a function:
 
-- Change the first instruction of the function to be a `ret` (return), to see what happens when the function is not executed.
-- Use a tool to convert the function to C-like code, and read it (like `awake`; see below)
-- In last resort, read the assembly code
+- Change the first instruction of the function to be a `ret` (return), to see what happens when the function is not executed;
+- Use a tool to display the function as C-like code, and read it (like `awake`; see below);
+- In last resort, read the assembly code.
 
 ### Label data blocks
 
-_#TODO_
+A binary ROM has no fixed structure. At first glance, it just look like a bag of bytes–without clear separation between code, text, graphics, data… There are no metadata to tell the disassembler which parts are executable code, and which parts are data.
+
+So we have to figure out the data parts ourselves.
+
+By default, the disassembler considers everything as code. But sometimes we see a pattern like this:
+
+```asm
+    nop                  ; 5EA6: $00
+    nop                  ; 5EA7: $00
+    rst  $38             ; 5EA8: $FF
+    add  a, b            ; 5EA9: $80
+    add  a, b            ; 5EAA: $80
+	
+func_001_5EAB::          
+    ld   hl, $5EA6       ; 5EAB:
+    add  hl, de          ; 5EAE:
+    ldh  a, [hl]         ; 5EB0:
+```
+
 
 ### Label memory locations
 
