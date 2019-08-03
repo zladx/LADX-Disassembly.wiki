@@ -4,8 +4,6 @@ What is difficult is to **label** and comment the original code, finding the mea
 
 Of course we can just read the disassembled sources in a text editor, understand what the assembly does, and label it accordingly. However this is a slow and difficult process–but, fortunately, there are a few techniques to help us.
 
-_See also: [[Reverse-engineering tooling]]_
-
 **Table of contents**
 
 - What to do
@@ -13,6 +11,8 @@ _See also: [[Reverse-engineering tooling]]_
   - Label data blocks
   - Label memory locations
   - Label constant values
+
+_See also: [[Reverse-engineering tooling]]_
 
 ## What to do
 
