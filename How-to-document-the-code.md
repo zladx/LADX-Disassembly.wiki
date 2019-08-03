@@ -95,6 +95,46 @@ func_001_5EAB::
     ldh  a, [hl]         ; 5EB0:
 ```
 
+Looking at this automatically-disassembled code, there are **several hints that some of this is actually data**:
+
+```asm
+    ; This sequence of code doesn't really make sense:
+    ; usually code doesn't contains `nop` instructions,
+    ; and adding the same value twice is dubious.
+    nop                  ; 5EA6: $00
+    nop                  ; 5EA7: $00
+    rst  $38             ; 5EA8: $FF
+    add  a, b            ; 5EA9: $80
+    add  a, b            ; 5EAA: $80
+	
+func_001_5EAB::
+    ; Loading a 2-bytes number into `hl` is a common pattern for accessing a memory address as data
+    ld   hl, $5EA6       ; 5EAB:
+    ; Also, adding a variable to `hl` is a common pattern for accessing an array-like data structure
+    add  hl, de          ; 5EAE:
+    ldh  a, [hl]         ; 5EB0:
+```
+
+All these hints point to one `$5EA6` being not code, but an array of data.
+
+So we can rewrite it as:
+
+```asm
+data_001_5EA6::
+    db $00, $00, $FF, $80, $80
+
+func_001_5EAB::          
+    ld   hl, data_001_5EA6 ; 5EAB:
+    add  hl, de            ; 5EAE:
+    ldh  a, [hl]           ; 5EB0:
+```
+
+In this version:
+
+- We labelled the data address with a reference (`data_001_5EA6 `) rather than a raw numeric address;
+- We converted the code into data instructions.
+
+We still don't know exactly how this data is used, but at least we know it is data.
 
 ### Label memory locations
 
