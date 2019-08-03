@@ -17,4 +17,6 @@ Here are some guides for working with the game's code.
 
 Want to contribute to this wiki?
 
-Just [post a message on Discord](https://discord.gg/sSHrwdB) to ask for writing rights.
+Anyone with a Github account can contribute. Click on the Edit button and submit your changes! 
+
+If that doesn’t work, please [post a message on Discord](https://discord.gg/sSHrwdB).
