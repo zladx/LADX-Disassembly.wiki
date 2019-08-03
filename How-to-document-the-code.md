@@ -11,7 +11,7 @@ Of course we can just read the disassembled sources in a text editor, understand
 - Label memory locations
 - Label constant values
 
-_See also: [[Reverse-engineering tooling]]_
+_See also: [[Tooling for reverse-engineering]]_
 
 ## Label functions
 
