@@ -6,14 +6,14 @@ Of course we can just read the disassembled sources in a text editor, understand
 
 **Table of contents**
 
-- [Label functions](#label-functions)
-- Label data blocks
+- [Labelling functions](#labelling-functions)
+- [Labeling data blocks](#labelling-data-blocks)
 - Label memory locations
 - Label constant values
 
 _See also: [[Tooling for reverse-engineering]]_
 
-## Label functions
+## Labelling functions
 
 In the raw disassembly, functions are only referenced by their address. It looks like:
 
@@ -70,7 +70,7 @@ Some methods for understanding the general purpose of a function:
 - Use a tool to display the function as C-like code, and read it (like `awake`; see below);
 - In last resort, read the assembly code.
 
-## Label data blocks
+## Labelling data blocks
 
 A binary ROM has no fixed structure. At first glance, it just look like a bag of bytes–without clear separation between code, text, graphics, data… There are no metadata to tell the disassembler which parts are executable code, and which parts are data.
 
