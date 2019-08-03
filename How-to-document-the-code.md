@@ -6,7 +6,7 @@ Of course we can just read the disassembled sources in a text editor, understand
 
 **Table of contents**
 
-- Label functions
+- [Label functions](#label-functions)
 - Label data blocks
 - Label memory locations
 - Label constant values
