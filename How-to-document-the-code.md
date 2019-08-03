@@ -8,8 +8,8 @@ Of course we can just read the disassembled sources in a text editor, understand
 
 - [Labelling functions](#labelling-functions)
 - [Labeling data blocks](#labelling-data-blocks)
-- Label memory locations
-- Label constant values
+- [Labelling memory locations](#labelling-memory-locations)
+- [Labelling constant values](#labelling-constant-values)
 
 _See also: [[Tooling for reverse-engineering]]_
 
@@ -132,7 +132,7 @@ In this version:
 
 We still don't know exactly how this data is used, but at least we know it is data.
 
-## Label memory locations
+## Labelling memory locations
 
 A Game Boy game has no local variables. All of the game state is stored in globally accessible RAM areas.
 
@@ -207,6 +207,6 @@ ChargePegasusBoots::
     ret
 ```
 
-## Label constant values
+## Labelling constant values
 
 _#TODO_
