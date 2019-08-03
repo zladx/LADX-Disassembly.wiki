@@ -10,6 +10,5 @@ Here are some guides for working with the game's code.
 
 ## Documentation
 
-- **[[Disassembling progression status]]**
+- **[[Overall completion state]]**
 - **[[Maps data format documentation|Maps data format]]**
-
