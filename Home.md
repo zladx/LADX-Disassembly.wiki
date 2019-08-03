@@ -12,3 +12,9 @@ Here are some guides for working with the game's code.
 
 - **[[Overall completion state]]**
 - **[[Maps data format documentation|Maps data format]]**
+
+## Contributing
+
+Want to contribute to this wiki?
+
+Just [post a message on Discord](https://discord.gg/sSHrwdB) to ask for writing rights.
