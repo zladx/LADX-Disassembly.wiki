@@ -6,17 +6,14 @@ Of course we can just read the disassembled sources in a text editor, understand
 
 **Table of contents**
 
-- What to do
-  - Label functions
-  - Label data blocks
-  - Label memory locations
-  - Label constant values
+- Label functions
+- Label data blocks
+- Label memory locations
+- Label constant values
 
 _See also: [[Reverse-engineering tooling]]_
 
-## What to do
-
-### Label functions
+## Label functions
 
 In the raw disassembly, functions are only referenced by their address. It looks like:
 
@@ -31,7 +28,7 @@ There are a few useful things to do with a raw function address like this:
 - Label the function according to its purpose
 - Document the inner workings of the function
 
-#### Cross-reference a function
+### Cross-reference a function
 
 Functions called from bank 0 are usually called by memory address. Once a new bank is disassembled, by reading the code, we can actually infer that an address stands for a function in a specific bank.
 
@@ -63,7 +60,7 @@ We can do even better: as calling a function in another bank (a "farcall") is do
 
 `callsb` is a macro that will expand to exactly the code above (see `macros.asm` for more details).
 
-#### Label a function according to its purpose
+### Label a function according to its purpose
 
 Gaining a generic understanding of what a function does as a whole (even without understanding the details) is quite useful: we can give it a name, and find it called in other places.
 
@@ -73,7 +70,7 @@ Some methods for understanding the general purpose of a function:
 - Use a tool to display the function as C-like code, and read it (like `awake`; see below);
 - In last resort, read the assembly code.
 
-### Label data blocks
+## Label data blocks
 
 A binary ROM has no fixed structure. At first glance, it just look like a bag of bytes–without clear separation between code, text, graphics, data… There are no metadata to tell the disassembler which parts are executable code, and which parts are data.
 
@@ -135,8 +132,8 @@ In this version:
 
 We still don't know exactly how this data is used, but at least we know it is data.
 
-### Label memory locations
+## Label memory locations
 
 _#TODO_
 
-### Label constant values
+## Label constant values
