@@ -2,7 +2,9 @@ Disassembling the code is easy, and computers are very good at it.
 
 What is difficult is to **label** and comment the original code, finding the meaning behind of function calls and memory manipulations.
 
-Of course we can just read the disassembled sources in a text editor, understand what the assembly does, and label it accordingly. However this is a slow and difficult process–but, fortunately, there are tools to help us.
+Of course we can just read the disassembled sources in a text editor, understand what the assembly does, and label it accordingly. However this is a slow and difficult process–but, fortunately, there are a few techniques to help us.
+
+_See also: [[Reverse-engineering tooling]]_
 
 **Table of contents**
 
@@ -11,9 +13,6 @@ Of course we can just read the disassembled sources in a text editor, understand
   - Label data blocks
   - Label memory locations
   - Label constant values
-- Tools
-  - BGB
-  - awake
 
 ## What to do
 
@@ -141,27 +140,3 @@ We still don't know exactly how this data is used, but at least we know it is da
 _#TODO_
 
 ### Label constant values
-
-## Tools
-
-### BGB (for dynamic analysis)
-
-The [BGB emulator](http://bgb.bircd.org/) is a really nice GameBoy emulator, with a nice and complete debugger. It can set breakpoints on code and on memory access, and help you track the execution of the code.
-
-BGB is originally written for Windows, but it works also well on macOS and Linux using Wine.
-
-Here is how to use BGB for reverse-engineering the game:
-
-1. Compile the game (`make all`).
-
-    It produces `game.gbc` (a compiled rom identical to the original) and more importantly `game.map`, the debug symbols.
-
-2. Open `game.gbc` in the [BGB emulator](http://bgb.bircd.org/).
-3. Open the debugger, and jump to the `0000:0150` address. You'll see a function named `Start`. Notice how BGB knows the name of this function from the debug symbols.
-4. You can now trace the execution of the code, set breakpoints, watchers, edit the memory, etc.
-
-### `awake` (for reading the code)
-
-[Awake](https://github.com/kemenaran/awake) is a static GameBoy assembly explorer, specially tuned for exploring ZeldaGB and ZeldaDX. It allows to identify functions, loops, and to jump easily from functions to function. It makes much easier to follow the flow of the code and data during the game.
-
-The tool was initially developed by @devdri. @kemenaran is currently writing some improvement to this tools, so that it can read debug symbols (otherwise no functions are labelled), and label functions from within the explorer.
