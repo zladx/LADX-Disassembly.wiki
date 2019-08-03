@@ -142,8 +142,8 @@ Documenting the meaning behind a RAM address is very useful. It is difficult to 
 func_020_52C3::
     ld   a, $C408
     inc  a
-    cp   $1F
     ld   $C408, a
+    co   $1F
     jp   z, label_020_52CF
     ld   a, $01
     ld   $C409, a
@@ -163,7 +163,49 @@ If we’re lucky, we can eventually understand that $C408 is modified when the P
 
 We can then document this finding in `wram.asm`:
 
+```asm
+;wram.asm
 
+wPegasusBootsChargeMeter:: ; C408
+  ds 1
+```
+
+We can now perform a Search-and-replace across the whole code base, to give meaning to the memory location:
+
+```asm
+func_020_52C3::
+    ld   a, wPegasusBootsChargeMeter
+    inc  a
+    ld   wPegasusBootsChargeMeter, a
+    cp   $1F
+    jp   z, label_020_52CF
+    ld   a, $01
+    ld   $C409, a
+label_020_52CF:
+    ret
+```
+
+The purpose of the function now becomes quite clear: it increments the Pegasus boots charge meter.
+
+This even gives us the probable use of `$C409`: it very probably stores whether the Pegasus Boots are fully charged.
+
+We can now label the extra variable, rename the function according to its purpose, and document its code.
+
+```asm
+ChargePegasusBoots::
+    ; Increment wPegasusBootsChargeMeter
+    ld   a, wPegasusBootsChargeMeter
+    inc  a
+    ld   wPegasusBootsChargeMeter, a
+    ; If wPegasusBootsChargeMeter >= $1F…
+    cp   $1F
+    jp   z, .return
+    ; Set the boots as charged
+    ld   a, $01
+    ld   wPegasusBootsReady, a
+.return
+    ret
+```
 
 ## Label constant values
 
