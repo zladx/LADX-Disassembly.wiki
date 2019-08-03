@@ -134,7 +134,36 @@ We still don't know exactly how this data is used, but at least we know it is da
 
 ## Label memory locations
 
-_#TODO_
+A Game Boy game has no local variables. All of the game state is stored in globally accessible RAM areas.
+
+Documenting the meaning behind a RAM address is very useful. It is difficult to understand the purpose of a function that operates on a raw RAM address:
+
+```asm
+func_020_52C3::
+    ld   a, $C408
+    inc  a
+    cp   $1F
+    ld   $C408, a
+    jp   z, label_020_52CF
+    ld   a, $01
+    ld   $C409, a
+label_020_52CF:
+    ret
+```
+
+However, if the can understand how the RAM address is used, it will be much easier to understand what the function is doing.
+
+To understand the purpose of a variable, we can either:
+
+- search for other places in the code where this variable is used, and how;
+- or use BGB’s debugger to watch the variable changes while the game is running;
+- or even use BGB to change the value of the variable while the game is running, and see what is does.
+
+If we’re lucky, we can eventually understand that $C408 is modified when the Pegasus Boots are charging.
+
+We can then document this finding in `wram.asm`:
+
+
 
 ## Label constant values
 
