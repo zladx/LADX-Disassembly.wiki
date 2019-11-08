@@ -77,8 +77,6 @@ The layout are just room indices in an array. To know which room to load when tr
 
 A separate data segment indicates which entities are in a given room (and their position).
 
-The format is similar to the room objects: each room has an entities list, made of an entity ID and a position.
-
 **Pointers table**
 
 Pointers tables for the entities data are stored in a two-bytes little-indian format. (They don't store the bank to look the data in; this is hardcoded in the game). The tables are located at:
@@ -87,6 +85,14 @@ Pointers tables for the entities data are stored in a two-bytes little-indian fo
 - `0x58200` (`16:4200`): Indoors A rooms (dungeons 1-6, caves and houses) (512 bytes)
 - `0x58400` (`16:4400`): Indoors B rooms (dungeons 1-6, caves and houses)(512 bytes)
 - `0x58600` (`16:4600`): Color Dungeon rooms (64 bytes)
+
+**Entities lists**
+
+The format is similar to the room objects: each room has an entities list, made of an entity ID and a position. Lists are terminated by the `$FF` character.
+
+Entities lists are located at:
+
+- `0x58640` (`16:4640`): entities lists for all rooms.
 
 # Overlay data
 
