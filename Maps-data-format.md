@@ -90,9 +90,16 @@ Pointers tables for the entities data are stored in a two-bytes little-indian fo
 
 The format is similar to the room objects: each room has an entities list, made of an entity ID and a position. Lists are terminated by the `$FF` character.
 
+Although this is relatively infrequent, a list can be used several times for different rooms.
+
 Entities lists are located at:
 
 - `0x58640` (`16:4640`): entities lists for all rooms.
+
+An entity in the list defined by two bytes:
+
+- First byte: vertical and horizontal initial position of the entity;
+- Second byte: entity type.
 
 # Overlay data
 
