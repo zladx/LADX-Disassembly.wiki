@@ -1,8 +1,13 @@
 Here is a rough estimation of the completion status of this disassembling project.
 
-## Status
+## Shiftable banks
 
-- Bank 0: 45% documented
+- Bank 0: shiftable
+- Other banks: work in progress (see #151)
+
+## Documentation
+
+- Bank 0: 80% documented
 - Bank 1: 50% documented
 - Bank 2: 20% documented
 
