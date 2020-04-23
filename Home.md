@@ -4,14 +4,17 @@ Here are some guides for working with the game's code.
 
 ## Guides
 
-- **[[Tooling for reverse-engineering]]**
-- **[[How to document the code]]**
-- **[[How to extract graphics]]**
+- 🛠 **[[Tooling for reverse-engineering]]**
+- 📝 **[[How to document the code]]**
+
+##### _Deprecated guides_
+
+- 🌅 _[[How to extract graphics]] (deprecated)_
 
 ## Documentation
 
-- **[[Overall completion state]]**
-- **[[Maps data format documentation|Maps data format]]**
+- 📈 **[[Overall completion state]]**
+- 🗺 **[[Maps data format documentation|Maps data format]]**
 
 ## Contributing
 
