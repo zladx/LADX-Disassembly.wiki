@@ -22,7 +22,7 @@ The tool was initially developed by @devdri. @kemenaran is currently writing som
 
 ## mgbdis
 
-`mgbdis` is a powerful Game Boy disassembler. It produces high-quality and compilable disassembly.
+[mgbdis](https://github.com/mattcurrie/mgbdis) is a powerful Game Boy disassembler. It produces high-quality and compilable disassembly.
 
 This tool can't infer which locations are data, but is still produces a very good starting point for disassembling a new bank.
 
