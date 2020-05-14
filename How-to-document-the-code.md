@@ -1,6 +1,6 @@
 Disassembling the code is easy, and computers are very good at it.
 
-What is difficult is to **label** and comment the original code, finding the meaning behind of function calls and memory manipulations.
+What is difficult is to **label** and comment the original code, finding the meaning behind the function calls and memory manipulations.
 
 Of course we can just read the disassembled sources in a text editor, understand what the assembly does, and label it accordingly. However this is a slow and difficult process–but, fortunately, there are a few techniques to help us.
 
