@@ -166,7 +166,7 @@ We can then document this finding in `wram.asm`:
 ```asm
 ;wram.asm
 
-wPegasusBootsChargeMeter:: ; C408
+wPegasusBootsChargeMeter:: ; C14B
   ds 1
 ```
 
