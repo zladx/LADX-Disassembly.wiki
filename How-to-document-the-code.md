@@ -159,7 +159,7 @@ To understand the purpose of a variable, we can either:
 - or use BGB’s debugger to watch the variable changes while the game is running;
 - or even use BGB to change the value of the variable while the game is running, and see what is does.
 
-If we’re lucky, we can eventually understand that $C408 is modified when the Pegasus Boots are charging.
+If we’re lucky, we can eventually understand that $C14B is modified when the Pegasus Boots are charging.
 
 We can then document this finding in `wram.asm`:
 
