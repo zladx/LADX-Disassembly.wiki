@@ -30,4 +30,4 @@ _There are still some issues remaining though: bugs when shifting the code too m
   - chests: extracted, 100%
   - events: extracted, 100%
 - Music: extracted, 100%
-- Sound effects: extracted, 5% documented
+- Sound effects: extracted, 70% documented
