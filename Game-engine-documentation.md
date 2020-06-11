@@ -1,0 +1,15 @@
+This page documents the high-level working of the game engine.
+
+## Objects tilesheets
+
+_TODO_
+
+## NPC tilesheets
+
+At a given moment, up to 4 tilesheets of 0x100 tiles each are reserved for NPC / sprites / OAM display.
+
+When transitioning from a room to another, only 2 of these tilesheets can be replaced. This allows to display correct graphics during a continuous room transition (if all tilesheets were to change, the graphics of the previous room would look corrupted during the transition). However, when warping to a new room (through a staircase / warp / etc.), or closing the inventory menu, all of the 4 NPC tilesheets are loaded. This also explains why some bosses are behind a staircase warp (like Angler's Fish or Evil Eagle): these are the bosses that require 4 entire tilesheets to be displayed.
+
+The tilesheets are indexed in a table at `20:7373`. Note that the first entry is overwritten with the sprites of the NPC following the player (Bow-Wow, Marin, ghost, etc.)
+
+![Example of tilesheets](https://user-images.githubusercontent.com/179923/84362488-9aae9700-abcd-11ea-978b-d105e873dd35.png)
