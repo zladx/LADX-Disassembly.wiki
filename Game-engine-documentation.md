@@ -2,7 +2,7 @@ This page documents the high-level working of the game engine.
 
 ## Objects tilesheets
 
-_TODO_
+_TODO: explain how tilesheets are loaded, how `FF` means "keep" current, and how it does affect the map layout_
 
 ## NPC tilesheets
 
