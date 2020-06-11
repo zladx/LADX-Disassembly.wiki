@@ -14,6 +14,7 @@ Here are some guides for working with the game's code.
 ## Documentation
 
 - 📈 **[[Overall completion state]]**
+- **[[Game engine documentation]]**
 - 🗺 **[[Maps data format documentation|Maps data format]]**
 
 ## Contributing
