@@ -6,7 +6,7 @@ _TODO_
 
 ## NPC tilesheets
 
-At a given moment, up to 4 tilesheets of 0x100 tiles each are reserved for NPC / sprites / OAM display.
+At a given moment, up to 4 tilesheets of `0x100` tiles each are reserved for NPC / sprites / OAM display.
 
 When transitioning from a room to another, only 2 of these tilesheets can be replaced. This allows to display correct graphics during a continuous room transition (if all tilesheets were to change, the graphics of the previous room would look corrupted during the transition).
 
