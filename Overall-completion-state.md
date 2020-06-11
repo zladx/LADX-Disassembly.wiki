@@ -18,7 +18,7 @@ _There are still some issues remaining though: bugs when shifting the code too m
 - Bank 1: 50% documented
 - Bank 2: 20% documented
 
-- Memory: 30% documented
+- Memory: 50% documented
 - Entities: 20% documented
 - Dialogs: extracted, 100%
 - Graphics: extracted, 100%
