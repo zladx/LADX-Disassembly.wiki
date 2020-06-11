@@ -1,4 +1,18 @@
-This page documents the high-level working of the game engine.
+## Overview
+
+This page documents the high-level working of Link's Awakening game engine. It explains how the engine is structured, how the various subsystems are made, and how it impacts game design decisions.
+
+However this page _isn't_ the place for low-level details or hacking notes.
+
+## The main render loop
+
+_TODO_
+
+_See https://kemenaran.winosx.com/posts/links-awakening-render-loop/_
+
+## Room transitions
+
+_TODO_
 
 ## Objects tilesheets
 
@@ -15,3 +29,15 @@ However, when warping to a new room (through a staircase / warp / etc.), or clos
 The tilesheets are indexed in a table at `20:7373`. Note that the first entry is overwritten with the sprites of the NPC following the player (Bow-Wow, Marin, ghost, etc.)
 
 ![Example of tilesheets](https://user-images.githubusercontent.com/179923/84362488-9aae9700-abcd-11ea-978b-d105e873dd35.png)
+
+## Entities
+
+_TODO_
+
+## Audio
+
+_TODO_
+
+## Conversion to color
+
+_TODO_
