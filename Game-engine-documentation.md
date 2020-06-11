@@ -1,6 +1,6 @@
 ## Overview
 
-This page documents the high-level working of Link's Awakening game engine. It explains how the engine is structured, how the various subsystems are made, and how it impacts game design decisions.
+This page documents the high-level working of Link's Awakening game engine. It explains how the engine is structured, how the various subsystems are made, and how the programming decisions impact the game design itself.
 
 However this page _isn't_ the place for low-level details or hacking notes.
 
