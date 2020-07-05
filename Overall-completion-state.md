@@ -2,15 +2,9 @@ Here is a rough estimation of the completion status of this disassembling projec
 
 ## Disassembly
 
-- ✅ All banks (code and data) are disassembled
-
-## Shiftability
-
-- ✅ All banks are mostly shiftable.
+- ✅ All banks (code and data) are disassembled and shiftable.
 
 Shiftability means that code can be added, removed or shuffled around, and still compile to a working game. It's the main point of interest for modders.
-
-_There are still some issues remaining though: bugs when shifting the code too much in some banks, or graphics not being precisely references. See [issues](https://github.com/zladx/LADX-Disassembly/issues)._
 
 ## Documentation
 
