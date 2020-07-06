@@ -59,7 +59,7 @@ See the [Neo parser](https://github.com/Xkeeper0/links-awakening-junk/blob/maste
 
 ### Alternate version
 
-Rooms can have an **"alternate" version**. I'm not sure where or how these are swapped in, but they all come directly after the room they're an alternate of. For example, after the Egg, the unreferenced room is the Egg opened; for Eagle's Tower, the next one is the spun-around version, etc.
+Rooms can have an **"alternate" version**. There are loaded by special exception code in the loader function, they all come directly after the room they're an alternate of. For example, after the Egg, the unreferenced room is the Egg opened; for Eagle's Tower, the next one is the spun-around version, etc.
 
 For instance `DungeonsAUnreferenced02` is the alternate Goriya room you see when you have the Magnifying Glass.
 
@@ -103,7 +103,7 @@ An entity in the list defined by two bytes:
 
 # Overlay data
 
-_# TODO_
+The overworld map has overlay data for the gameboy color. The normal layout for overworld maps is loaded, and this defines how each tile on the screen behaves. But the visual data is loaded from the overlay. This is just a straight forward array of 10x8 tile numbers, no special encoding.
 
 # Palette data
 
