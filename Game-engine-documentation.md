@@ -16,7 +16,14 @@ _TODO_
 
 ## Objects tilesheets
 
-_TODO: explain how tilesheets are loaded, how `FF` means "keep" current, and how it does affect the map layout_
+Objects in the overworld rooms are rendered using two types of tiles:
+
+1. Tiles shared between all overworld rooms;
+2. Tiles specific to the current section on the overworld.
+
+Overworld rooms are grouped in 2x2 sections (i.e. 4 rooms). Each section has a tileset ID. When a room is transitioned to, before starting the transition, the game checks if the tileset of the new room is different from the current one, and if so load the 32 specific tiles for this section into VRAM at `vTiles2`.
+
+To avoid glitches during the transition, there is a special “Keep Current” tileset, which instructs the engine not to change the tileset, whichever it is. The world map is constructed so that most of the time, the player always walks through a “Keep Current” section between two different sections, which avoids transition glitches. _See [“The hidden structure of Link's Awakening Overworld map”](https://kemenaran.winosx.com/posts/links-awakening-overworld-map/)_
 
 ## NPC tilesheets
 
