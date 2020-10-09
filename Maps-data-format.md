@@ -116,6 +116,6 @@ _# TODO_
 # Resources and References
 
 - [Artemis251's Link's Awakening Cache](http://artemis251.fobby.net/zelda/index.php): ROM map, maps data format
-- [Xkeeper's Link's Awakening depot](xkeeper.net/hacking/linksawakening/): maps tilesets and save format infos
+- [Xkeeper's Link's Awakening depot](http://xkeeper.net/hacking/linksawakening/): maps tilesets and save format infos
 - [Xkeeper's Link's Awakening map parser](https://github.com/Xkeeper0/links-awakening-junk/blob/master/neo/lib/LinksAwakening): source corde for the map parser
 - [LALE](https://github.com/Fatories/LALE) : level editor, notes on maps data format
