@@ -12,7 +12,7 @@ Shiftability means that code can be added, removed or shuffled around, and still
 - Bank 1: 50% documented
 - Bank 2: 20% documented
 
-- Memory: 50% documented
+- Memory: 70% documented
 - Entities: 20% documented
 - Dialogs: extracted, 100%
 - Graphics: extracted, 100%
