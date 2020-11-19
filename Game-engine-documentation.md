@@ -6,11 +6,28 @@ This page describes the **high-level workings of Link's Awakening game engine**.
 
 ## The main render loop
 
-_TODO_
+Rendering on the GameBoy is not straightforward. It has no double-buffering, and the PPU (the graphics processor) can only be accessed during the short amount of time between two frames: the V-Blank interval.
+
+So the standard rendering setup is to pre-compute each frame while the previous one is being drawn by the PPU – and then, when the short V-Blank interval occurs, to copy all pre-computed resources and values to the now-unlocked VRAM on the PPU.
+
+On Link's Awakening, there are two functions that execute code during this V-Blank interval:
+
+- **The V-Blank interrupt handler**: a small piece of code executed as soon as the PPU enters the V-Blank period. Performs:
+  - _TODO_
+- **The main render loop**: the larger piece of code responsible for handling all the game logic. At the end of the loop, it waits for V-Blank, then performs some operations on VRAM. Performs:
+  - _TODO_
 
 _See https://kemenaran.winosx.com/posts/links-awakening-render-loop/_
 
 ## Room transitions
+
+_TODO_
+
+## Usual Tilesets
+
+_TODO_
+
+## Usual Tilemaps
 
 _TODO_
 
