@@ -10,12 +10,24 @@ Rendering on the GameBoy is not straightforward. It has no double-buffering, and
 
 So the standard rendering setup is to pre-compute each frame while the previous one is being drawn by the PPU – and then, when the short V-Blank interval occurs, to copy all pre-computed resources and values to the now-unlocked VRAM on the PPU.
 
-On Link's Awakening, there are two functions that execute code during this V-Blank interval:
+On Link's Awakening, there are two functions that perform these tasks: the Render loop and the V-Blank interrupt handler.
 
-- **The V-Blank interrupt handler**: a small piece of code executed as soon as the PPU enters the V-Blank period. Performs:
-  - _TODO_
-- **The main render loop**: the larger piece of code responsible for handling all the game logic. At the end of the loop, it waits for V-Blank, then performs some operations on VRAM. Performs:
-  - _TODO_
+**The main render loop** is larger piece of code responsible for handling all the game logic. It runs while the PPU is rendering a frame (which that access to VRAM is locked). It is responsible for:
+- Reading joypad inputs,
+- Executing the gameplay code,
+- Configuring the audio output,
+- Configuring the rendering of special effects using h-blank manipulation.
+
+The main render loop can also upload large chunk of graphic resources to VRAM, by disabling the LCD screen entirely (which disables the PPu, and unlocks VRAM), copying the resources, then re-enabling the screen.
+
+At the end of the loop, it waits for V-Blank, then starts rendering a new frame.
+
+**The V-Blank interrupt handler** is a smaller piece of code, executed as soon as the PPU enters the V-Blank period. During this time, It can:
+  - Copy a small amount of tiles, BG map or palettes to VRAM,
+  - Update animated tiles,
+  - Update the tiles representing Link's sprite (depending on its animation state),
+  - Copy the sprites attributes buffer to the OAM memory in VRAM.
+
 
 _See https://kemenaran.winosx.com/posts/links-awakening-render-loop/_
 
