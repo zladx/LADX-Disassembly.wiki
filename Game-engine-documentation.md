@@ -4,42 +4,64 @@ This page describes the **high-level workings of Link's Awakening game engine**.
 
 (N.B.: for low-level details or hacking notes, use more detailed documentations, like the [[Maps data format documentation|Maps data format]].)
 
-## The main render loop
+## Top-level architecture
 
-Rendering on the Game Boy is not straightforward. It has no double-buffering, and the PPU (the graphics processor) can only be accessed during the short amount of time between two frames: the V-blank interval.
+Rendering on the Game Boy is not straightforward. It has no double-buffering, and the PPU (the graphics processor) can only be accessed during the short amount of time between two frames: the V-blank interval. (Or while the LCD screen is off; see below.)
 
 So the standard rendering setup is to pre-compute each frame while the previous one is being drawn by the PPU – and then, when the short V-blank interval occurs, to copy all pre-computed resources and values to the now-unlocked VRAM on the PPU.
 
 On Link's Awakening, there are two functions that perform these tasks: the **Render loop** and the **V-blank interrupt handler**.
 
-**The main render loop** is larger piece of code responsible for handling all the game logic. It runs while the PPU is rendering a frame (which that access to VRAM is locked). It is responsible for:
+### The render loop
+
+The main render loop is larger piece of code responsible for handling all the game logic. It runs while the PPU is rendering a frame (which that access to VRAM is locked). It is responsible for:
 - Reading joypad inputs,
 - Executing the gameplay code,
 - Configuring the audio output,
 - Configuring the rendering of special effects using H-blank manipulation.
 
-The main render loop can also upload large chunk of graphic resources to VRAM, by disabling the LCD screen entirely (which disables the PPU, and unlocks VRAM), copying the resources, then re-enabling the screen.
+The main render loop can also upload large chunk of graphic resources to VRAM, by disabling the LCD screen entirely (which stops the PPU, and unlocks the VRAM), copying the resources, then re-enabling the screen.
 
 At the end of the loop, it waits for V-Blank, then starts rendering a new frame.
 _See https://kemenaran.winosx.com/posts/links-awakening-render-loop/_
 
-**The V-blank interrupt handler** is a smaller piece of code, executed as soon as the PPU enters the V-Blank period. During this short time, It can:
+### The V-blank interrupt handler
+
+The V-blank interrupt handler is a smaller piece of code, called by the CPU as soon as the PPU enters the V-Blank period. During this short time, it can:
   - Copy a small amount of tiles, tilemaps or palettes to VRAM,
   - Update animated tiles,
   - Update the tiles representing Link's sprite (depending on its animation state),
   - Copy the sprites attributes buffer to the OAM memory in VRAM.
 
+It is also responsible for handling some animations during the photos cutscenes.
+
 ## Graphics
 
-### Usual Tilesets
+As we saw above, graphics can only be uploaded to VRAM during the V-blank interval, or while the LCD screen is off. This is why the gameplay code never copy graphics directly to VRAM: it instead sets flags to tell the engine which graphics should be uploaded at the next iteration of the render loop.
+
+Link's Awakening engine provides a few different facilities for this.
+
+The gameplay code can set flag to request these resources to be loaded during the during the V-blank interval between two frames:
+
+    1. Uploading a small tilesheet (either for objects, NPCs or enemies),
+    2. Uploading a small tilemap,
+    3. Uploading a small tilemap attributes (for color indexing ; CGB only),
+    4. Uploading color palettes (CGB only).
+
+But some graphics resources are quite large, and uploading them only using the few cycles available during the V-blank interval would take a lot of frames.
+
+This is why the gameplay code can also request graphic resources to be loaded all at once, while the rendering is disabled. For this, the LCD screen is shut down (which displays a white screen, and unlocks VRAM), then graphics can be copied to VRAM using an arbitrary amount of time. At the end of the copy, the screen is enabled again. This results in a white screen being displayed during the upload, but it is much faster than using the V-blank time interval alone.
+ 
+This technique can be used by the gameplay code to:
+
+    5. Upload a large tileset,
+    6. Upload a large tilemap.
+
+### Pre-programmed tilesets (screen off)
 
 _TODO_
 
-### Usual Tilemaps
-
-_TODO_
-
-### Room transitions
+### Pre-programmed tilemaps (screen off)
 
 _TODO_
 
@@ -67,6 +89,10 @@ However, when warping to a new room (through a staircase / warp / etc.), or clos
 The tilesheets are indexed in a table at `20:7373`. Note that the first entry is overwritten with the sprites of the NPC following the player (Bow-Wow, Marin, ghost, etc.)
 
 ![Example of tilesheets](https://user-images.githubusercontent.com/179923/84362488-9aae9700-abcd-11ea-978b-d105e873dd35.png)
+
+## Room transitions
+
+_TODO_
 
 ## Entities
 
