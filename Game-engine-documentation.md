@@ -44,9 +44,10 @@ Link's Awakening engine provides a few different facilities for this.
 
 The gameplay code can set flag to request these resources to be loaded during the during the V-blank interval between two frames:
 
-1. Uploading a small tilesheet (either for objects, NPCs or enemies),
-2. Uploading a small tilemap (and, on GBC, the associated tilemap attributes),
-3. Uploading color palettes (CGB only).
+1. Uploading a new objects tilesheet,
+2. Uploading a new NPCs tilesheet,
+3. Uploading a new enemies tilesheet,
+4. Uploading color palettes (CGB only).
 
 But some graphics resources are quite large, and uploading them only using the few cycles available during the V-blank interval would take a lot of frames.
 
@@ -54,8 +55,8 @@ This is why the gameplay code can also request graphic resources to be loaded al
  
 This technique can be used by the gameplay code to:
 
-4. Upload a large tileset,
-5. Upload a large tilemap.
+5. Upload a large tileset,
+6. Upload a large tilemap (and, on GBC, the associated tilemap attributes).
 
 ### Updating Objects tilesheets (during V-blank)
 
@@ -88,10 +89,6 @@ The tilesheets are indexed in a table at `20:7373`. Note that the first entry is
 
 _TODO: document usage of `hNeedsUpdatingEnnemiesTiles`_
 
-### Updating a tilemap and tilemap attributes  (during V-blank)
-
-_TODO: document usage of `wBGMapToLoad`_
-
 ### Uploading a color palette (during V-blank)
 
 _TODO: document usage of `wBGPal1`_
@@ -100,9 +97,13 @@ _TODO: document usage of `wBGPal1`_
 
 _TODO: document usage of `wTilesetToLoad`_
 
-### Uploading a large tilemap (screen off)
+### Uploading a large tilemap and tilemap attributes (screen off)
 
 _TODO: document usage of `wBGMapToLoad`_
+
+### Animated tiles
+
+_TODO_
 
 ## Room transitions
 
