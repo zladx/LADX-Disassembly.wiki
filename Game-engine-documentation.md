@@ -10,7 +10,7 @@ Rendering on the Game Boy is not straightforward. It has no double-buffering, an
 
 So the standard rendering setup is to pre-compute each frame while the previous one is being drawn by the PPU – and then, when the short V-blank interval occurs, to copy all pre-computed resources and values to the now-unlocked VRAM on the PPU.
 
-On Link's Awakening, there are two functions that perform these tasks: the **Render loop** and the **V-blank interrupt handler**.
+This is why Link's Awakening engine has two main systems that perform these tasks: the **Render loop** and the **V-blank interrupt handler**.
 
 ### The render loop
 
