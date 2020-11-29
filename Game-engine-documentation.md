@@ -43,7 +43,7 @@ _TODO_
 
 _TODO_
 
-## Objects tilesheets
+### Objects tilesheets
 
 Objects in the overworld rooms are rendered using two types of tiles:
 
@@ -54,7 +54,7 @@ Overworld rooms are grouped in 2x2 sections (i.e. 4 rooms). Each section has a t
 
 To avoid glitches during the transition, there is a special “Keep Current” tileset, which instructs the engine not to change the tileset, whichever it is. The world map is constructed so that most of the time, the player always walks through a “Keep Current” section between two different sections, which avoids transition glitches. _See [“The hidden structure of Link's Awakening Overworld map”](https://kemenaran.winosx.com/posts/links-awakening-overworld-map/)_
 
-## NPC tilesheets
+### NPC tilesheets
 
 At a given moment, up to 4 tilesheets of `0x100` tiles each are reserved for NPC / sprites / OAM display.
 
