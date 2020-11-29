@@ -14,24 +14,25 @@ This is why Link's Awakening engine has two main systems that perform these task
 
 ### The render loop
 
-The main render loop is larger piece of code responsible for handling all the game logic. It runs while the PPU is rendering a frame (which that access to VRAM is locked). It is responsible for:
+The main render loop is the piece of code responsible for handling all the game logic. It runs while the PPU is rendering a frame (which that access to VRAM is locked). It is responsible for:
 - Reading joypad inputs,
 - Executing the gameplay code,
 - Configuring the audio output,
 - Configuring the rendering of special effects using H-blank manipulation.
 
-The main render loop can also upload large chunk of graphic resources to VRAM, by disabling the LCD screen entirely (which stops the PPU, and unlocks the VRAM), copying the resources, then re-enabling the screen.
+The main render loop can also upload large chunks of graphics to VRAM, by temporarily disabling the LCD screen (see the "Graphics" section below).
 
 At the end of the loop, it waits for V-Blank, then starts rendering a new frame.
+
 _See https://kemenaran.winosx.com/posts/links-awakening-render-loop/_
 
 ### The V-blank interrupt handler
 
-The V-blank interrupt handler is a smaller piece of code, called by the CPU as soon as the PPU enters the V-Blank period. During this short time, it can:
-  - Copy a small amount of tiles, tilemaps or palettes to VRAM,
-  - Update animated tiles,
-  - Update the tiles representing Link's sprite (depending on its animation state),
-  - Copy the sprites attributes buffer to the OAM memory in VRAM.
+The V-blank interrupt handler is a smaller piece of code, called by the CPU as soon as the PPU enters the V-blank period. During this short time, it can:
+- Copy a small amount of tiles, tilemaps or palettes to VRAM,
+- Update animated tiles,
+- Update the tiles representing Link's sprite (depending on its animation state),
+- Copy the sprites attributes buffer to the OAM memory in VRAM.
 
 It is also responsible for handling some animations during the photos cutscenes.
 
@@ -57,6 +58,19 @@ This technique can be used by the gameplay code to:
     5. Upload a large tileset,
     6. Upload a large tilemap.
 
+### Objects tilesheets (during V-blank)
+
+Objects in the overworld rooms are rendered using two types of tiles:
+
+1. A common set of overworld tiles shared between all overworld rooms (144 tiles at `$8F00`);
+2. A set of tiles specific to the current section on the overworld (32 tiles at `$9000`, overwriting part of the common tileset).
+
+So during a transition from a room to another, the gameplay code can  to request the tilesheet for the new room to be loaded during the next V-blank period.
+
+Overworld rooms are grouped in 2x2 sections (i.e. 4 rooms). Each section has a tileset ID. When a room is transitioned to, before starting the transition, the game checks if the tileset of the new room is different from the current one, and if so write to `hNeedsUpdatingBGTiles` to request the 32 specific tiles for this section to be uploaded to VRAMduring the next V-blank period.
+
+To avoid glitches during the transition, there is a special “Keep Current” tileset, which instructs the engine not to change the tileset, whichever it is. The world map is constructed so that most of the time, the player always walks through a “Keep Current” section between two different sections, which avoids transition glitches. _See [“The hidden structure of Link's Awakening Overworld map”](https://kemenaran.winosx.com/posts/links-awakening-overworld-map/)_
+
 ### Pre-programmed tilesets (screen off)
 
 _TODO_
@@ -65,16 +79,7 @@ _TODO_
 
 _TODO_
 
-### Objects tilesheets
 
-Objects in the overworld rooms are rendered using two types of tiles:
-
-1. A common set of overworld tiles shared between all overworld rooms (144 tiles at `$8F00`);
-2. A set of tiles specific to the current section on the overworld (32 tiles at `$9000`, overwriting part of the common tiles set).
-
-Overworld rooms are grouped in 2x2 sections (i.e. 4 rooms). Each section has a tileset ID. When a room is transitioned to, before starting the transition, the game checks if the tileset of the new room is different from the current one, and if so load the 32 specific tiles for this section into VRAM at `$9000`.
-
-To avoid glitches during the transition, there is a special “Keep Current” tileset, which instructs the engine not to change the tileset, whichever it is. The world map is constructed so that most of the time, the player always walks through a “Keep Current” section between two different sections, which avoids transition glitches. _See [“The hidden structure of Link's Awakening Overworld map”](https://kemenaran.winosx.com/posts/links-awakening-overworld-map/)_
 
 ### NPC tilesheets
 
