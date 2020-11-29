@@ -6,7 +6,7 @@ This page describes the **high-level workings of Link's Awakening game engine**.
 
 ## Top-level architecture
 
-Rendering on the Game Boy is not straightforward. It has no double-buffering, and the PPU (the graphics processor) can only be accessed during the short amount of time between two frames: the V-blank interval. (Or while the LCD screen is off; see below.)
+Rendering on the Game Boy is not straightforward. It has no double-buffering, and the PPU (the graphics processor) can only be accessed during the short amount of time between two frames: the V-blank interval.
 
 So the standard rendering setup is to pre-compute each frame while the previous one is being drawn by the PPU – and then, when the short V-blank interval occurs, to copy all pre-computed resources and values to the now-unlocked VRAM on the PPU.
 
@@ -15,6 +15,7 @@ This is why Link's Awakening engine has two main systems that perform these task
 ### The render loop
 
 The main render loop is the piece of code responsible for handling all the game logic. It runs while the PPU is rendering a frame (which that access to VRAM is locked). It is responsible for:
+
 - Reading joypad inputs,
 - Executing the gameplay code,
 - Configuring the audio output,
@@ -29,9 +30,10 @@ _See https://kemenaran.winosx.com/posts/links-awakening-render-loop/_
 ### The V-blank interrupt handler
 
 The V-blank interrupt handler is a smaller piece of code, called by the CPU as soon as the PPU enters the V-blank period. During this short time, it can:
-- Copy a small amount of tiles, tilemaps or palettes to VRAM,
+- Copy a small amount of tiles to VRAM,
 - Update animated tiles,
 - Update the tiles representing Link's sprite (depending on its animation state),
+- Copy the palettes buffer to VRAM,
 - Copy the sprites attributes buffer to the OAM memory in VRAM.
 
 It is also responsible for handling some animations during the photos cutscenes.
