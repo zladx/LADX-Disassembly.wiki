@@ -45,9 +45,8 @@ Link's Awakening engine provides a few different facilities for this.
 The gameplay code can set flag to request these resources to be loaded during the during the V-blank interval between two frames:
 
     1. Uploading a small tilesheet (either for objects, NPCs or enemies),
-    2. Uploading a small tilemap,
-    3. Uploading a small tilemap attributes (for color indexing ; CGB only),
-    4. Uploading color palettes (CGB only).
+    2. Uploading a small tilemap (and, on GBC, the associated tilemap attributes),
+    3. Uploading color palettes (CGB only).
 
 But some graphics resources are quite large, and uploading them only using the few cycles available during the V-blank interval would take a lot of frames.
 
@@ -58,7 +57,7 @@ This technique can be used by the gameplay code to:
     5. Upload a large tileset,
     6. Upload a large tilemap.
 
-### Objects tilesheets (during V-blank)
+### Updating Objects tilesheets (during V-blank)
 
 Objects in the overworld rooms are rendered using two types of tiles:
 
@@ -67,21 +66,11 @@ Objects in the overworld rooms are rendered using two types of tiles:
 
 So during a transition from a room to another, the gameplay code can  to request the tilesheet for the new room to be loaded during the next V-blank period.
 
-Overworld rooms are grouped in 2x2 sections (i.e. 4 rooms). Each section has a tileset ID. When a room is transitioned to, before starting the transition, the game checks if the tileset of the new room is different from the current one, and if so write to `hNeedsUpdatingBGTiles` to request the 32 specific tiles for this section to be uploaded to VRAMduring the next V-blank period.
+Overworld rooms are grouped in 2x2 sections (i.e. 4 rooms). Each section has a tileset ID. When a room is transitioned to, before starting the transition, the game checks if the tileset of the new room is different from the current one, and if so write to `hNeedsUpdatingBGTiles` to request the 32 specific tiles for this section to be uploaded to VRAM during the next V-blank period.
 
 To avoid glitches during the transition, there is a special “Keep Current” tileset, which instructs the engine not to change the tileset, whichever it is. The world map is constructed so that most of the time, the player always walks through a “Keep Current” section between two different sections, which avoids transition glitches. _See [“The hidden structure of Link's Awakening Overworld map”](https://kemenaran.winosx.com/posts/links-awakening-overworld-map/)_
 
-### Pre-programmed tilesets (screen off)
-
-_TODO_
-
-### Pre-programmed tilemaps (screen off)
-
-_TODO_
-
-
-
-### NPC tilesheets
+### Updating NPCs tilesheets (during V-blank)
 
 At a given moment, up to 4 tilesheets of `0x100` tiles each are reserved for NPC / sprites / OAM display.
 
@@ -94,6 +83,28 @@ However, when warping to a new room (through a staircase / warp / etc.), or clos
 The tilesheets are indexed in a table at `20:7373`. Note that the first entry is overwritten with the sprites of the NPC following the player (Bow-Wow, Marin, ghost, etc.)
 
 ![Example of tilesheets](https://user-images.githubusercontent.com/179923/84362488-9aae9700-abcd-11ea-978b-d105e873dd35.png)
+
+_TODO: document usage of `wNeedsUpdatingNPCTiles`_
+
+### Updating Enemies tilesheets (during V-blank)
+
+_TODO: document usage of `hNeedsUpdatingEnnemiesTiles`_
+
+### Updating a tilemap and tilemap attributes  (during V-blank)
+
+_TODO: document usage of `wBGMapToLoad`_
+
+### Uploading a color palette (during V-blank)
+
+_TODO: document usage of `wBGPal1`_
+
+### Uploading a large tileset (screen off)
+
+_TODO_
+
+### Uploading a large tilemap (screen off)
+
+_TODO_
 
 ## Room transitions
 
