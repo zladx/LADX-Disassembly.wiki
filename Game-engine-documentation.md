@@ -123,7 +123,7 @@ _TODO: write these notes better_
 - At any point in the game, four tileslots of 16 tiles are available for entities
 - Each entities hardcodes which tileslot it uses (there's no dynamic allocation)
 - So each entity basically hardcodes which tiles are used for which state
-- (Some entities use more than one tileslot though, and some do not use sprites from a spriteslot at all.)
+- (Some entities use more than one tileslot though, and some do not use sprites from a spriteslot at all. See https://github.com/zladx/LADX-Disassembly/pull/335#discussion_r559018198)
 - (Some entities even use different tileslots depending on the room they are in)
 
 ## Audio
