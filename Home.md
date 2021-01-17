@@ -2,6 +2,12 @@ Welcome to the LADX-Disassembly wiki!
 
 Here are some guides for working with the game's code.
 
+## Documentation
+
+- 📈 **[[Overall completion state]]**
+- ⚙️ **[[Game engine documentation]]**
+- 🗺 **[[Maps data format documentation|Maps data format]]**
+
 ## Guides
 
 - 🛠 **[[Tooling for reverse-engineering]]**
@@ -11,16 +17,10 @@ Here are some guides for working with the game's code.
 
 - 🌅 _[[How to extract graphics]] (deprecated)_
 
-## Documentation
-
-- 📈 **[[Overall completion state]]**
-- ⚙️ **[[Game engine documentation]]**
-- 🗺 **[[Maps data format documentation|Maps data format]]**
-
 ## Contributing
 
 Want to contribute to this wiki?
 
-Anyone with a Github account can contribute. Click on the Edit button and submit your changes! 
+Anyone with a Github account can contribute to this wiki. Click on the Edit button and submit your changes! 
 
 If that doesn’t work, please [post a message on Discord](https://discord.gg/sSHrwdB).
