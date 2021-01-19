@@ -47,9 +47,8 @@ Link's Awakening engine provides a few different facilities for this.
 The gameplay code can set flag to request these resources to be loaded during the during the V-blank interval between two frames:
 
 1. Uploading a new objects tilesheet,
-2. Uploading a new NPCs tilesheet,
-3. Uploading a new enemies tilesheet,
-4. Uploading color palettes (CGB only).
+2. Uploading a new entity spritesheet,
+3. Uploading color palettes (CGB only).
 
 But some graphics resources are quite large, and uploading them only using the few cycles available during the V-blank interval would take a lot of frames.
 
@@ -57,8 +56,8 @@ This is why the gameplay code can also request graphic resources to be loaded al
  
 This technique can be used by the gameplay code to:
 
-5. Upload a large tileset,
-6. Upload a large tilemap (and, on GBC, the associated tilemap attributes).
+4. Upload a large tileset,
+5. Upload a large tilemap (and, on GBC, the associated tilemap attributes).
 
 ### Updating Objects tilesheets (during V-blank)
 
@@ -73,23 +72,19 @@ Overworld rooms are grouped in 2x2 sections (i.e. 4 rooms). Each section has a t
 
 To avoid glitches during the transition, there is a special “Keep Current” tileset, which instructs the engine not to change the tileset, whichever it is. The world map is constructed so that most of the time, the player always walks through a “Keep Current” section between two different sections, which avoids transition glitches. _See [“The hidden structure of Link's Awakening Overworld map”](https://kemenaran.winosx.com/posts/links-awakening-overworld-map/)_
 
-### Updating NPCs tilesheets (during V-blank)
+### Updating entity spritesheets (during V-blank)
 
-At a given moment, up to 4 tilesheets of `0x100` tiles each are reserved for NPC / sprites / OAM display. The gameplay code can write to `wNeedsUpdatingNPCTiles` to request a tilesheet to be loaded during the next V-blank period.
+At a given moment, 4 spritesheets of `0x100` tiles each are reserved for entity sprites. The gameplay code can write to `hNeedsUpdatingEntityTilesA` or `hNeedsUpdatingEntityTilesB` to request a spritesheet to be loaded during the next V-blank period.
 
-When transitioning from a room to another, only 2 of these tilesheets can be replaced. This allows to display correct graphics during a continuous room transition (if all tilesheets were to change, the graphics of the previous room would look corrupted during the transition).
+When transitioning from a room to another, only 2 of these spritesheets can be replaced. This allows to display correct graphics during a continuous room transition (if all spritesheets were to change, the graphics of the previous room would look corrupted during the transition).
 
-However, when warping to a new room (through a staircase / warp / etc.), or closing the inventory menu, all of the 4 NPC tilesheets are loaded.
+However, when warping to a new room (through a staircase / warp / etc.), or closing the inventory menu, all of the 4 entity spritesheets are loaded.
 
-ℹ️ _This explains why some bosses are behind a staircase warp (like Angler's Fish or Evil Eagle): these are the bosses that require 4 entire tilesheets to be displayed._
+ℹ️ _This explains why some bosses are behind a staircase warp (like Angler's Fish or Evil Eagle): these are the bosses that require 4 entire spritesheets to be displayed._
 
-The tilesheets are indexed in a table at `20:7373`. Note that the first entry is overwritten with the sprites of the NPC following the player (Bow-Wow, Marin, ghost, etc.)
+On the Overworld, the first spritesheet is always overwritten with the sprites of the NPC following the player (Bow-Wow, Marin, ghost, etc.) But in dungeons and houses, the first spritesheet can be used to display extra enemies.
 
 ![Example of tilesheets](https://user-images.githubusercontent.com/179923/84362488-9aae9700-abcd-11ea-978b-d105e873dd35.png)
-
-### Updating Enemies tilesheets (during V-blank)
-
-_TODO: document usage of `hNeedsUpdatingEnnemiesTiles`_
 
 ### Uploading a color palette (during V-blank)
 
