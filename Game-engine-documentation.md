@@ -4,7 +4,16 @@ This page describes the **high-level workings of Link's Awakening game engine**.
 
 (N.B.: for low-level details or hacking notes, use more detailed documentations, like the [[Maps data format documentation|Maps data format]].)
 
-## Top-level architecture
+## Summary
+
+1. [Top-level architecture](#top-level-architecture)
+2. Graphics
+3. Room transitions
+4. Entities
+5. Audio
+6. Color conversion
+
+## 1. Top-level architecture
 
 Rendering on the Game Boy is not straightforward. It has no double-buffering, and the PPU (the graphics processor) can only be accessed during the short amount of time between two frames: the V-blank interval.
 
@@ -38,7 +47,7 @@ The V-blank interrupt handler is a smaller piece of code, called by the CPU as s
 
 It is also responsible for handling some animations during the photos cutscenes.
 
-## Graphics
+## 2. Graphics
 
 As we saw above, graphics can only be uploaded to VRAM during the V-blank interval, or while the LCD screen is off. This is why the gameplay code never copy graphics directly to VRAM: it instead sets flags to tell the engine which graphics should be uploaded at the next iteration of the render loop.
 
@@ -94,11 +103,11 @@ _TODO: document usage of `wBGMapToLoad`_
 
 _TODO_
 
-## Room transitions
+## 3. Room transitions
 
 _TODO_
 
-## Entities
+## 4. Entities
 
 _TODO_
 
@@ -143,10 +152,10 @@ MoblinFrontFacingSprites:
 
 _TODO_
 
-## Audio
+## 5. Audio
 
 _TODO_
 
-## Conversion to color
+## 6. Conversion to color
 
 _TODO_
