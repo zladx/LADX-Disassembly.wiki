@@ -156,6 +156,6 @@ _TODO_
 
 _TODO_
 
-## 6. Conversion to color
+## 6. Color conversion
 
 _TODO_
