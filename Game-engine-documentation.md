@@ -74,7 +74,9 @@ To avoid glitches during the transition, there is a special “Keep Current” t
 
 ### Updating entity spritesheets (during V-blank)
 
-At a given moment, 4 spritesheets of 16 tiles each are reserved for entity sprites. The gameplay code can write to `hNeedsUpdatingEntityTilesA` or `hNeedsUpdatingEntityTilesB` to request a spritesheet to be loaded. During the following V-Blank periods, when the VRAM is unlocked, the interrupt code reads that request, and copies 4 tiles from the spritesheet to the requested location (only 4 because the V-Blank period is quite short; which means loading a whole spritesheet spans across several frames).
+At a given moment, 4 spritesheets of 16 tiles each are reserved for entity sprites. The gameplay code can write to `hNeedsUpdatingEntityTilesA` or `hNeedsUpdatingEntityTilesB` to request a spritesheet to be loaded.
+
+During the following V-Blank periods, when the VRAM is unlocked, the interrupt code reads that request, and copies 4 tiles from the spritesheet to the requested location. Only 4 tiles are copied because the V-Blank period is quite short; which means loading a whole spritesheet spans across several frames.
 
 ### Uploading a color palette (during V-blank)
 
