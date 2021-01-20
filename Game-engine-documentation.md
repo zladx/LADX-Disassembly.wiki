@@ -74,17 +74,7 @@ To avoid glitches during the transition, there is a special “Keep Current” t
 
 ### Updating entity spritesheets (during V-blank)
 
-At a given moment, 4 spritesheets of 16 tiles each are reserved for entity sprites. The gameplay code can write to `hNeedsUpdatingEntityTilesA` or `hNeedsUpdatingEntityTilesB` to request a spritesheet to be loaded during the next V-blank period.
-
-When transitioning from a room to another, only 2 of these spritesheets can be replaced. This allows to display correct graphics during a continuous room transition (if all spritesheets were to change, the graphics of the previous room would look corrupted during the transition).
-
-However, when warping to a new room (through a staircase / warp / etc.), or closing the inventory menu, all of the 4 entity spritesheets are loaded.
-
-ℹ️ _This explains why some bosses are behind a staircase warp (like Angler's Fish or Evil Eagle): these are the bosses that require 4 entire spritesheets to be displayed._
-
-On the Overworld, the first spritesheet is always overwritten with the sprites of the NPC following the player (Bow-Wow, Marin, ghost, etc.) But in dungeons and houses, the first spritesheet can be used to display extra enemies.
-
-![Example of tilesheets](https://user-images.githubusercontent.com/179923/84362488-9aae9700-abcd-11ea-978b-d105e873dd35.png)
+At a given moment, 4 spritesheets of 16 tiles each are reserved for entity sprites. The gameplay code can write to `hNeedsUpdatingEntityTilesA` or `hNeedsUpdatingEntityTilesB` to request a spritesheet to be loaded. During the following V-Blank periods, when the VRAM is unlocked, the interrupt code reads that request, and copies 4 tiles from the spritesheet to the requested location (only 4 because the V-Blank period is quite short; which means loading a whole spritesheet spans across several frames).
 
 ### Uploading a color palette (during V-blank)
 
@@ -118,7 +108,18 @@ So for an entity to be displayed on-screen, its tiles need to be copied to VRAM,
 
 As we saw above, at any point in the main gameplay, there are 4 slots available in VRAM, corresponding to 4 entity spritesheets. Each spritesheet has 16 tiles. A spritesheet may contain tiles for a single entity (like a Moblin), for several entities (like Keeses and Beetles, both on the same spritesheet), or for only part of an entity (like the Bottle Grotto genie, which uses 2 spritesheets, or the Angler Fish, which uses all 4).
 
-Each room defines which spritesheets should be loaded for its entities to be displayed. For this, a room has four associated spritesheet-ids. When transitioning from a room to another, the game engine compares the spritesheets currently loaded in VRAM with the 
+Each room defines which spritesheets should be loaded for its entities to be displayed. For this, each room defines four associated spritesheet-ids. When transitioning from a room to another, the game engine compares the spritesheets currently loaded in VRAM with the spritesheets requested by the new room, and marks the non-loaded-yet ones as needing to be copied to VRAM. 
+
+![Example of spritesheet](https://user-images.githubusercontent.com/179923/84362488-9aae9700-abcd-11ea-978b-d105e873dd35.png)
+_Example of a spritesheet_
+
+### Number of spritesheets available
+
+During a scrolling transition from one room to another, the spritesheets for both the old and the new rooms need to be available (otherwise entities from the old room would look corrupted during the transition). So a room can only load two new spritesheets: the other twos, used by the entities of the previous room, need to remain available.
+
+This limitation doesn't apply when warping directly to a new room, without a scrolling transition (for instance when moving through stairs, or from the overworld to indoor rooms). In that case, all four spritesheets are loaded at once. Some large entities are specifically placed in rooms accessible only by warps, so that they can use all four spritesheets (for instance Evil Eagle or Manbo the Sunfish).
+
+Also, on the overworld, the first spritesheet is always overwritten with the sprites of the NPC following the player (Bow-Wow, Marin, ghost, etc.). Inside dungeons and houses, although, the first spritesheet can be used to display extra enemies.
 
 ### Mapping an entity to tiles
 
