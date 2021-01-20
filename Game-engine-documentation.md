@@ -110,9 +110,17 @@ _TODO_
 
 _TODO_
 
-### How entities are mapped to sprites
+### Loading entity graphics
 
-Entities are often made of several sprites. As we saw above, at any point in the game, there's 4 slots available for 16-tiles entity spritesheets. A spritesheet may contain tiles for a single entity (like a Moblin), for several entities (like Keeses and Beetles, both on the same spritesheet), or for only part of an entity (like the Bottle Grotto genie, which uses 2 spritesheets, or the Angler Fish, which uses all 4).
+Entities are displayed on screen using sprites. On the Game Boy, sprites can be either a single tile (8x8 px) or two tiles stacked vertically (8x16 px). And usually, entities are composed of several sprites stitched together.
+
+So for an entity to be displayed on-screen, its tiles need to be copied to VRAM, and then the tiles indices must be referenced properly (usually depending on the entity position: facing frontward, backwards, left or right).
+
+As we saw above, at any point in the main gameplay, there are 4 slots available in VRAM, corresponding to 4 entity spritesheets. Each spritesheet has 16 tiles. A spritesheet may contain tiles for a single entity (like a Moblin), for several entities (like Keeses and Beetles, both on the same spritesheet), or for only part of an entity (like the Bottle Grotto genie, which uses 2 spritesheets, or the Angler Fish, which uses all 4).
+
+Each room defines which spritesheets should be loaded for its entities to be displayed. For this, a room has four associated spritesheet-ids. When transitioning from a room to another, the game engine compares the spritesheets currently loaded in VRAM with the 
+
+### Mapping an entity to tiles
 
 Interestingly, there's no dynamic allocation of sprite slots. For a given room, the spritesheets will always be loaded in the same slots. Most of the entities require a specific slot to be used: for instance, Octorocks are expected to have their spritesheet loaded in slot 2, as well as Moblins. Which also means that Octorocks and Moblin cannot be displayed in the same room (because they both expect the same spritesheet to be used).
 
@@ -127,6 +135,10 @@ MoblinFrontFacingSprites:
   db ($20 x 2) + 2
   db ($20 x 2) + 4
 ```
+
+### Color dungeon special cases
+
+_TODO_
 
 ## Audio
 
