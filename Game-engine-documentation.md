@@ -6,12 +6,12 @@ This page describes the **high-level workings of Link's Awakening game engine**.
 
 ## Summary
 
-1. [Top-level architecture](#top-level-architecture)
-2. Graphics
-3. Room transitions
-4. Entities
-5. Audio
-6. Color conversion
+1. [Top-level architecture](#1-top-level-architecture)
+2. [Graphics](#2-graphics)
+3. [Room transitions](#3-room-transitions)
+4. [Entities](#4-entities)
+5. [Audio](#5-audio)
+6. [Color conversion](#6-color-conversion)
 
 ## 1. Top-level architecture
 
