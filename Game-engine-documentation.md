@@ -74,7 +74,7 @@ To avoid glitches during the transition, there is a special “Keep Current” t
 
 ### Updating entity spritesheets (during V-blank)
 
-At a given moment, 4 spritesheets of `0x100` tiles each are reserved for entity sprites. The gameplay code can write to `hNeedsUpdatingEntityTilesA` or `hNeedsUpdatingEntityTilesB` to request a spritesheet to be loaded during the next V-blank period.
+At a given moment, 4 spritesheets of 16 tiles each are reserved for entity sprites. The gameplay code can write to `hNeedsUpdatingEntityTilesA` or `hNeedsUpdatingEntityTilesB` to request a spritesheet to be loaded during the next V-blank period.
 
 When transitioning from a room to another, only 2 of these spritesheets can be replaced. This allows to display correct graphics during a continuous room transition (if all spritesheets were to change, the graphics of the previous room would look corrupted during the transition).
 
@@ -112,14 +112,21 @@ _TODO_
 
 ### How entities are mapped to sprites
 
-_TODO: write these notes better_
+Entities are often made of several sprites. As we saw above, at any point in the game, there's 4 slots available for 16-tiles entity spritesheets. A spritesheet may contain tiles for a single entity (like a Moblin), for several entities (like Keeses and Beetles, both on the same spritesheet), or for only part of an entity (like the Bottle Grotto genie, which uses 2 spritesheets, or the Angler Fish, which uses all 4).
 
-- Entities are often made of several sprites
-- At any point in the game, four tileslots of 16 tiles are available for entities
-- Each entities hardcodes which tileslot it uses (there's no dynamic allocation)
-- So each entity basically hardcodes which tiles are used for which state
-- (Some entities use more than one tileslot though, and some do not use sprites from a spriteslot at all. See https://github.com/zladx/LADX-Disassembly/pull/335#discussion_r559018198)
-- (Some entities even use different tileslots depending on the room they are in)
+Interestingly, there's no dynamic allocation of sprite slots. For a given room, the spritesheets will always be loaded in the same slots. Most of the entities require a specific slot to be used: for instance, Octorocks are expected to have their spritesheet loaded in slot 2, as well as Moblins. Which also means that Octorocks and Moblin cannot be displayed in the same room (because they both expect the same spritesheet to be used).
+
+(Some entities use different spriteslots depending on the room they are in, but that's an exception.)
+
+That means the entity-to-sprite mapping is a simple array of tiles indices, hard-coded depending on the expected spriteslot.
+
+For instance, let's say the tiles for a front-facing Moblin are the tiles n° 2, 3, 4 and 5 in its spritesheet. We're using 8x16px tiles, so referencing tiles 2 and 4 will be enough. As rooms load the Moblin spritesheet in slot 2, for our two sprites to reference these tiles, we'll write something like:
+
+```
+MoblinFrontFacingSprites:
+  db ($20 x 2) + 2
+  db ($20 x 2) + 4
+```
 
 ## Audio
 
