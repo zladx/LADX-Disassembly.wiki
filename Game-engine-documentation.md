@@ -68,12 +68,14 @@ This technique can be used by the gameplay code to:
 4. Upload a large tileset,
 5. Upload a large tilemap (and, on GBC, the associated tilemap attributes).
 
-### Updating Objects tilesheets (during V-blank)
+### 2.1 Updating Objects tilesheets (during V-blank)
+
+Rooms are displayed by composing two high-level primitives: objects and entities. The objects are the static 16x16 blocks that compose the room structure; they are displayed using the Game Boy Background map. Entities are the NPCs, enemies, all kind of dynamic actors; they are displayed using sprites. 
 
 Objects in the overworld rooms are rendered using two types of tiles:
 
-1. A common set of overworld tiles shared between all overworld rooms (144 tiles at `$8F00`);
-2. A set of tiles specific to the current section on the overworld (32 tiles at `$9000`, overwriting part of the common tileset).
+1. A common set of overworld tiles shared between all overworld rooms;
+2. A set of tiles specific to the current section on the overworld.
 
 So during a transition from a room to another, the gameplay code can  to request the tilesheet for the new room to be loaded during the next V-blank period.
 
@@ -81,25 +83,27 @@ Overworld rooms are grouped in 2x2 sections (i.e. 4 rooms). Each section has a t
 
 To avoid glitches during the transition, there is a special “Keep Current” tileset, which instructs the engine not to change the tileset, whichever it is. The world map is constructed so that most of the time, the player always walks through a “Keep Current” section between two different sections, which avoids transition glitches. _See [“The hidden structure of Link's Awakening Overworld map”](https://kemenaran.winosx.com/posts/links-awakening-overworld-map/)_
 
-### Updating entity spritesheets (during V-blank)
+### 2.2 Updating entity spritesheets (during V-blank)
+
+Entities are the dynamic actors in the game, usually displayed using sprites.
 
 At a given moment, 4 spritesheets of 16 tiles each are reserved for entity sprites. The gameplay code can write to `hNeedsUpdatingEntityTilesA` or `hNeedsUpdatingEntityTilesB` to request a spritesheet to be loaded.
 
 During the following V-Blank periods, when the VRAM is unlocked, the interrupt code reads that request, and copies 4 tiles from the spritesheet to the requested location. Only 4 tiles are copied because the V-Blank period is quite short; which means loading a whole spritesheet spans across several frames.
 
-### Uploading a color palette (during V-blank)
+### 2.3 Uploading a color palette (during V-blank)
 
 _TODO: document usage of `wBGPal1`_
 
-### Uploading a large tileset (screen off)
+### 2.4 Uploading a large tileset (screen off)
 
 _TODO: document usage of `wTilesetToLoad`_
 
-### Uploading a large tilemap and tilemap attributes (screen off)
+### 2.5 Uploading a large tilemap and tilemap attributes (screen off)
 
 _TODO: document usage of `wBGMapToLoad`_
 
-### Animated tiles
+### 2.6 Animated tiles
 
 _TODO_
 
