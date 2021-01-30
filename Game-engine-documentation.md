@@ -70,7 +70,7 @@ This technique can be used by the gameplay code to:
 
 ### 2.1 Updating Objects tilesheets (during V-blank)
 
-Rooms are displayed by composing two high-level primitives: objects and entities. The objects are the static 16x16 blocks that compose the room structure; they are displayed using the Game Boy Background map. Entities are the NPCs, enemies, all kind of dynamic actors; they are displayed using sprites. 
+Rooms are displayed by composing two high-level primitives: objects and entities. The objects are the static 16x16 blocks that compose the room structure; they are displayed using the Game Boy Background map. Entities are the dynamic actors of the room (NPCs, enemies, etc); they are displayed using sprites.
 
 Objects in the overworld rooms are rendered using two types of tiles:
 
@@ -121,7 +121,7 @@ _TODO_
 
 ## 4. Entities
 
-
+Entities are the dynamic actors present during the main gameplay (NPCs, enemies, etc); they are displayed using sprites. 
 
 ### 4.1 Loading entity graphics
 
