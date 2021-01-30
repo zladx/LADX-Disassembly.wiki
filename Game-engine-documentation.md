@@ -107,15 +107,23 @@ _TODO: document usage of `wBGMapToLoad`_
 
 _TODO_
 
-## 3. Room transitions
+## 3. Rooms
+
+_TODO_
+
+### 3.1 Loading a room
+
+_TODO_
+
+### 3.2 Transitioning between rooms
 
 _TODO_
 
 ## 4. Entities
 
-_TODO_
 
-### Loading entity graphics
+
+### 4.1 Loading entity graphics
 
 Entities are displayed on screen using sprites. On the Game Boy, sprites can be either a single tile (8x8 px) or two tiles stacked vertically (8x16 px). And usually, entities are composed of several sprites stitched together.
 
@@ -123,10 +131,10 @@ So for an entity to be displayed on-screen, its tiles need to be copied to VRAM,
 
 As we saw above, at any point in the main gameplay, there are 4 slots available in VRAM, corresponding to 4 entity spritesheets. Each spritesheet has 16 tiles. A spritesheet may contain tiles for a single entity (like a Moblin), for several entities (like Keeses and Beetles, both on the same spritesheet), or for only part of an entity (like the Bottle Grotto genie, which uses 2 spritesheets, or the Angler Fish, which uses all 4).
 
-Each room defines which spritesheets should be loaded for its entities to be displayed. For this, each room defines four associated spritesheet-ids. When transitioning from a room to another, the game engine compares the spritesheets currently loaded in VRAM with the spritesheets requested by the new room, and marks the non-loaded-yet ones as needing to be copied to VRAM. 
+Each room defines which spritesheets should be loaded for its entities to be displayed. For this, each room defines four associated spritesheet-ids. When transitioning from a room to another, the game engine compares the spritesheets currently loaded in VRAM with the spritesheets requested by the new room, and marks the non-loaded-yet ones as needing to be copied to VRAM (see [2.2 Updating entity spritesheets (during V-blank)](#2-2-updating-entity-spritesheets-during-v-blank)).
 
 ![Example of spritesheet](https://user-images.githubusercontent.com/179923/84362488-9aae9700-abcd-11ea-978b-d105e873dd35.png)
-_Example of a spritesheet_
+_The fours spritesheets for room 07 on the Overworld._
 
 ### Number of spritesheets available
 
