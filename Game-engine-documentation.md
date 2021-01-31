@@ -109,7 +109,24 @@ _TODO_
 
 ## 3. Rooms
 
-_TODO_
+The main gameplay takes place in non-scrollable screen-wide **rooms**. These rooms can be outdoor (on the Overworld) or indoor (inside houses, dungeons, etc.)
+
+The game rooms are split into 3 **room groups**, of 256 rooms each (plus a special group):
+
+- Rooms group 1: contains all the 256 Overworld rooms;
+- Rooms group 2: contains rooms for dungeons 1 to 6, plus some houses, caves, etc;
+- Rooms group 3: contains rooms for dungeons 7 and 8;
+- Special group: contains rooms for the color dungeon.
+
+So a specific room can be identified with its room group (1-3) and its room id in this group (0-256).
+
+### Layouts
+
+On the Overworld, rooms are stored as they are laid out during the game, on a 16x16 grid of rooms.
+
+But indoors, for space efficiency, rooms are not stored continuously. For instance, when moving through the right door of a dungeon room (e.g. room 0x34), the new room is probably not the next room in the rooms group (that would be room 0x35).
+
+To know which rooms are North, South, East and West of a given room, the game uses **layouts**. These look like the dungeons maps, but store the ids of each of the dungeons room as they are arranged geographically.
 
 ### 3.1 Loading a room
 
