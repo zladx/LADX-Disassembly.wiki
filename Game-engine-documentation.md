@@ -111,6 +111,8 @@ _TODO_
 
 The main gameplay takes place in non-scrollable screen-wide **rooms**. These rooms can be outdoor (on the Overworld) or indoor (inside houses, dungeons, etc.)
 
+### Room groups
+
 The game rooms are split into 3 **room groups**, of 256 rooms each (plus a special group):
 
 - Rooms group 1: contains all the 256 Overworld rooms;
@@ -118,7 +120,7 @@ The game rooms are split into 3 **room groups**, of 256 rooms each (plus a speci
 - Rooms group 3: contains rooms for dungeons 7 and 8;
 - Special group: contains rooms for the color dungeon.
 
-So a specific room can be identified with its room group (1-3) and its room id in this group (0-256).
+So a specific room can be identified using its room group (1-3) and its room id in this group (0-256).
 
 ### Layouts
 
@@ -128,7 +130,25 @@ But indoors, for space efficiency, rooms are not stored continuously. For instan
 
 To know which rooms are North, South, East and West of a given room, the game uses **layouts**. These look like the dungeons maps, but store the ids of each of the dungeons room as they are arranged geographically.
 
-### 3.1 Loading a room
+### Room structure
+
+A room is defined by:
+- The floor object it uses;
+- The animated tiles it uses;
+- A list of static objects in the room (walls, trees, etc);
+- The dynamic entities in the room (NPCs, enemies, etc.).
+
+To load a given room, the game constructs an in-memory map of the room objects. For this, the game:
+
+1. Reads the room floor object, and fill the whole objects map with it;
+2. For each object in the objects list:
+  2.1 Read the object command (which object, where, spanning how many slots, vertical or horizontal);
+  2.2 Write the objects to the map.
+3. For each entity in the entities list:
+  3.1 Read the entity type and position;
+  3.2 Add a new entity to the entities array.
+
+### 3.1 Displaying a room directly
 
 _TODO_
 
