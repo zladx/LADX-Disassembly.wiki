@@ -122,6 +122,9 @@ The game rooms are split into 3 **room groups**, of 256 rooms each (plus a speci
 
 So a specific room can be identified using its room group (1-3) and its room id in this group (0-256).
 
+[[/images/room-groups.png|Link's Awakening room groups]]
+_The three room groups, and their respective rooms. The Color Dungeon special group is not represented here. Credits: Saver_
+
 ### Layouts
 
 On the Overworld, rooms are stored as they are laid out during the game, on a 16x16 grid of rooms.
