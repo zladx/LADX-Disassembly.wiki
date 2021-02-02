@@ -116,8 +116,8 @@ The main gameplay takes place in non-scrollable screen-wide **rooms**. These roo
 The game rooms are split into 3 **room groups**, of 256 rooms each (plus a special group):
 
 - Rooms group 1: contains all the 256 Overworld rooms;
-- Rooms group 2: contains rooms for dungeons 1 to 6, plus some houses, caves, etc;
-- Rooms group 3: contains rooms for dungeons 7 and 8;
+- Rooms group 2: contains rooms for dungeons 1 to 6, plus some caves;
+- Rooms group 3: contains rooms for dungeons 7 and 8, and the remaining of caves, houses, etc.;
 - Special group: contains rooms for the color dungeon.
 
 So a specific room can be identified using its room group (1-3) and its room id in this group (0-256).
@@ -142,11 +142,11 @@ To load a given room, the game constructs an in-memory map of the room objects. 
 
 1. Reads the room floor object, and fill the whole objects map with it;
 2. For each object in the objects list:
-  2.1 Read the object command (which object, where, spanning how many slots, vertical or horizontal);
-  2.2 Write the objects to the map.
+    1. Read the object command (which object, where, spanning how many slots, vertical or horizontal);
+    2. Write the objects to the map.
 3. For each entity in the entities list:
-  3.1 Read the entity type and position;
-  3.2 Add a new entity to the entities array.
+    1. Read the entity type and position;
+    2. Add a new entity to the entities array.
 
 ### 3.1 Displaying a room directly
 
