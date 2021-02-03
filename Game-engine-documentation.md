@@ -153,7 +153,9 @@ To load a given room, the game constructs an in-memory map of the room objects. 
 
 ### 3.1 Displaying a room directly
 
-_TODO_
+After selecting a save file, when entering a door, or when warping to a new location, the game loads a new room in a single pass.
+
+The Overworld gameplay handler is responsible for this. It has 7 loading stages. When all the stages are done, it then transition to the 8 stage, which is the interactive gameplay.
 
 ### 3.2 Transitioning between rooms
 
