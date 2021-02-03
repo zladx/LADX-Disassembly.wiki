@@ -125,7 +125,9 @@ So a specific room can be identified using its room group (1-3) and its room id 
 [[/images/room-groups.png|Link's Awakening room groups]]
 _The three room groups, and their respective rooms. The Color Dungeon special group is not represented here. Credits: Saver_
 
-### Layouts
+### Maps and layouts
+
+_TODO: maps_
 
 On the Overworld, rooms are stored as they are laid out during the game, on a 16x16 grid of rooms.
 
@@ -134,6 +136,7 @@ But indoors, for space efficiency, rooms are not stored continuously. For instan
 To know which rooms are North, South, East and West of a given room, the game uses **layouts**. These look like the dungeons maps, but store the ids of each of the dungeons room as they are arranged geographically.
 
 [[/images/layout-first-dungeon.png|Link's Awakening map layout for the first dungeon]]
+_The map layout for the first dungeon._
 
 ### Room structure
 
