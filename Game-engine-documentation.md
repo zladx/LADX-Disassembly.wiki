@@ -133,6 +133,8 @@ But indoors, for space efficiency, rooms are not stored continuously. For instan
 
 To know which rooms are North, South, East and West of a given room, the game uses **layouts**. These look like the dungeons maps, but store the ids of each of the dungeons room as they are arranged geographically.
 
+[[/images/layout-first-dungeon.png|Link's Awakening map layout for the first dungeon]]
+
 ### Room structure
 
 A room is defined by:
