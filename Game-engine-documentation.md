@@ -175,11 +175,16 @@ Once all the stages are done, it then transition to the 8 stage, which is the in
 
 ### 3.2 Transitioning between rooms
 
-Transitioning smoothly between rooms, using the translation animation seen in the game, requires more craft.
+Transitioning smoothly between rooms, using the translation animation seen in the game, is quite more complex.
 
 This is for two reasons:
 
-- The game can’t shut the screen off 
+- As the transition is continuous, the gale must render continuously: it can’t shut the screen off to copy new data faster.
+- During the transition, both the old and new room will be visible. So graphics for both rooms must be available at the same time.
+
+To do this, the game will perform roughly the same steps, but with special care to keep all of them within the frame budget.
+
+_TODO: continuous loading steps_
 
 ## 4. Entities
 
