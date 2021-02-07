@@ -152,19 +152,34 @@ To load a given room, the game constructs an in-memory map of the room objects. 
 2. For each object in the objects list:
     1. Read the object command (which object, where, spanning how many slots, vertical or horizontal);
     2. Write the objects to the map.
-3. For each entity in the entities list:
-    1. Read the entity type and position;
-    2. Add a new entity to the entities array.
 
 ### 3.1 Displaying a room directly
 
 After selecting a save file, when entering a door, or when warping to a new location, the game loads a new room in a single pass.
 
-The Overworld gameplay handler is responsible for this. It has 7 loading stages. When all the stages are done, it then transition to the 8 stage, which is the interactive gameplay.
+The Overworld gameplay handler is responsible for this: it can load a room’s data all at once. 
+
+However this takes way more time than a single frame. To avoid blocking the main loop for a long time, which would prevent the engine from processing audio, events, etc., the loading is split into several loading stages. When a room is loaded, the Overworld gameplay handler  will execute one of these stages, then mark the stage as completed and return to the main loop. The next iteration of the loop will then dispatch to the next loading stage. Each stage should then take no more time than a frame.
+
+The loading stages are:
+
+1. Decode the room object map to memory, and instanciate the room entities.
+2. Lookup the room tileset to use, and request it to be copied to the VRAM. _(The copy will be requested using `hTilesetToLoad`, which will shut the console screen off to unlock VRAM and perform the copy faster).
+3. 
+4.
+5.
+6.
+7.
+
+Once all the stages are done, it then transition to the 8 stage, which is the interactive gameplay.
 
 ### 3.2 Transitioning between rooms
 
-_TODO_
+Transitioning smoothly between rooms, using the translation animation seen in the game, requires more craft.
+
+This is for two reasons:
+
+- The game can’t shut the screen off 
 
 ## 4. Entities
 
