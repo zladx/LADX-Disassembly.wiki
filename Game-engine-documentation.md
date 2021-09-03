@@ -238,3 +238,25 @@ _TODO_
 ## 6. Color conversion
 
 _TODO_
+
+Coloring room objects require two extra pieces of data: **tile attributes** and **color palettes**.
+
+### 6.1 Coloring Background objects
+
+A tile attribute defines which palette is applied to this tile. As an object is 2x2 tiles, each object needs 4 tile attributes. 
+
+Unlike the object-to-tilemap mapping, which is the same for all rooms of a map group, the object-to-tile-attributes mapping is room-specific. This allows the game engine to, for instance, color the rocks of a certain room using the `BG0` palette – but in another room, to use the `BG2` palette for those same rocks.
+
+To use less space, object-to-tile-attributes mappings are factored into groups, which can be used by several different rooms. That means that finding the proper tile attributes for an object is done with the following steps:
+
+1. Get the map group and room id,
+1. Find the pointer to the tile attributes mapping,
+1. Get the object id,
+1. Find the tile attributes (4 bytes) in the mapping for this object id,
+1. Copy the tile attributes to the BG VRAM.
+
+### 6.2 Coloring sprites
+
+### 6.3 Loading palettes
+
+Which palette is used for a room is defined by an index at `21:42EF` (one byte per room) which is then used to index an table at `21:402B` to get the pointer to the actual palette in bank `$21`.
