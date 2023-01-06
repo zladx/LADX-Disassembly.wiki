@@ -53,7 +53,7 @@ As we saw above, graphics can only be uploaded to VRAM during the V-blank interv
 
 Link's Awakening engine provides a few different facilities for this.
 
-The gameplay code can set flag to request these resources to be loaded during the during the V-blank interval between two frames:
+The gameplay code can set flag to request these resources to be loaded during the V-blank interval between two frames:
 
 1. Uploading a new objects tilesheet,
 2. Uploading a new entity spritesheet,
