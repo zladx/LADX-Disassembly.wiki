@@ -179,7 +179,7 @@ Transitioning smoothly between rooms, using the translation animation seen in th
 
 This is for two reasons:
 
-- As the transition is continuous, the gale must render continuously: it can’t shut the screen off to copy new data faster.
+- As the transition is continuous, the game must render continuously: it can’t shut the screen off to copy new data faster.
 - During the transition, both the old and new room will be visible. So graphics for both rooms must be available at the same time.
 
 To do this, the game will perform roughly the same steps, but with special care to keep all of them within the frame budget.
