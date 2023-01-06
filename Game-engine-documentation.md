@@ -23,7 +23,7 @@ This is why Link's Awakening engine has two main systems that perform these task
 
 ### The render loop
 
-The main render loop is the piece of code responsible for handling all the game logic. It runs while the PPU is rendering a frame (which that access to VRAM is locked). It is responsible for:
+The main render loop is the piece of code responsible for handling all the game logic. It runs while the PPU is rendering a frame (during which access to VRAM is locked). It is responsible for:
 
 - Reading joypad inputs,
 - Executing the gameplay code,
