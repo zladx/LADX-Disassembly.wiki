@@ -4,7 +4,7 @@ Usually these translations resorted on binary hacking, Having a disassembly make
 
 ## 1. Setup
 
-### 1.1 Creating a new localization target
+### Creating a new localization target
 
 _TODO: explain how to edit the Makefile_
 
