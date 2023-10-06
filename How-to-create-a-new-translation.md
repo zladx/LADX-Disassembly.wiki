@@ -2,6 +2,8 @@ Although Link’s Awakening was released in four different languages (Japanese, 
 
 Usually these translations resorted on binary hacking, Having a disassembly makes translating the game much easier.
 
+_This is a work in progress. Until this guide is completed, you can browse Keysley's [translation guide](https://gist.github.com/KelseyHigham/06d91c96c542f3a3f16360934245774e) and [notes](https://discord.com/channels/413258798493335552/725768374944137237/1159902032048689162)._
+
 ## 1. Setup
 
 ### Creating a new localization target
