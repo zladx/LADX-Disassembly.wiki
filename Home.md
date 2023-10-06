@@ -12,6 +12,7 @@ Here are some guides for working with the game's code.
 
 - 🛠 **[[Tooling for reverse-engineering]]**
 - 📝 **[[How to document the code]]**
+- A/文 **[[How to create a new translation]]**
 
 ##### _Deprecated guides_
 
