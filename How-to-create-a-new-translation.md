@@ -10,20 +10,26 @@ _TODO: explain how to edit the Makefile_
 
 ## 2. Translation
 
-### 2.1. Translating the main script
+### Translating the main script
 
-### 2.2. Translating the end credits
+### Translating the end credits
 
-### 2.3 Translating the menus
+### Translating the menus
 
-### 2.4. Translating the shop signs
+### Translating the shop signs
 
 ## 3. Advanced modifications
 
-### 3.1. Adding new characters to the player name selection screen
+### Adding new characters to the dialogs font
 
-### 3.2 Using the built-in diacritics support
+### Adding new characters to the player name selection screen
 
-### 3.3. Adding extra diacritics
+### Using the built-in diacritics support
+
+### Adding extra diacritics
 
 ## 4. Reference projects
+
+- _TODO: add tobiasvl norvegian translation_
+- _TODO: add toki pona translation_
+- _TODO: add Turbo Français mod_
