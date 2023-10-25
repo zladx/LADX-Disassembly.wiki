@@ -97,22 +97,36 @@ These are mostly in `revisions/XX/src/gfx/`, and shouldn't be hard to localize.
 
 ### Adding new characters to the dialogs font
 
-The main font is stored in src/gfx/fonts/font.cgb.png.
+The main font is stored in `src/gfx/fonts/font.cgb.png`. You can add new characters in the space available.
 
-You'll then need 
+You'll then need to edit the dialogs charmap to be able to use your need character in the script (see `src/constants/charmaps/dialogs.asm`).
 
 _TODO: expand on this._
 
 ### Adding new characters to the player name selection screen
 
-_TODO_
+The charmap is a little different: you'll need to to edit `src/constants/charmaps/name_entry.asm`.
+
+You'll also need to add your new characters to the tilemap of the name picker menu.
+
+_TODO: explain how to do this._
 
 ### Using the built-in diacritics support
 
+The text engine supports the display of two different diacritics above the letters.
+
+Compile with `__DIACRITICS_SUPPORT__ = TRUE` to enable support for diacritics.
+
+_TODO: explain how to edit the base diacritics_
+
 ### Adding extra diacritics
+
+_TODO: point to the "Zelda: turbo français" mod that hacks the code to add a third diacritic._
 
 ## 4. Reference projects
 
-- _TODO: add tobiasvl norvegian translation_
-- _TODO: add toki pona translation_
-- _TODO: add Turbo Français mod_
+Here are some localization projects based on the disassembly. You can look at them for inspiration or reference.
+
+- Link's Awakening Norvegian translation (by @Tobiasvl): https://github.com/tobiasvl/zelda-links-awakening-NO
+- Link's Awakening: Turbo Français mod (by @kemenaran): https://github.com/kemenaran/LADX-Disassembly/tree/turbo-francais-1.2
+- _TODO: add the Toki Pona translation_
