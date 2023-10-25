@@ -2,7 +2,7 @@ Although Link’s Awakening was released in four different languages (Japanese, 
 
 Usually these translations resorted on binary hacking, Having a disassembly makes translating the game much easier.
 
-_This is a work in progress. Until this guide is completed, you can browse Kelsey's [translation guide](https://gist.github.com/KelseyHigham/06d91c96c542f3a3f16360934245774e) and [notes](https://gist.github.com/KelseyHigham/259d82d89be8a93c7f534d3b029a8d30)._
+_This is a work in progress. Until this guide is completed, you can also browse Kelsey's [translation guide](https://gist.github.com/KelseyHigham/06d91c96c542f3a3f16360934245774e) and [notes](https://gist.github.com/KelseyHigham/259d82d89be8a93c7f534d3b029a8d30)._
 
 ## 1. Setup
 
@@ -25,7 +25,7 @@ You'll typically want to replace:
 > - If you want, you can change the version. It gets passed to `src/options.asm`.
 > - Once you've verified that everything works, you can delete the azlx-r1_LDFLAGS line. it just fills unused space with garbage data from another language's ROM, to match the checksum of the original release. Same for the filename at the end of the src/main.azlx-r1.o: line.
 
-### Editing src/options.asm**
+### Editing src/options.asm
 
 `src/options.asm` contains (among others) build options relevant to each language.
 
@@ -61,7 +61,7 @@ A localization will mostly make use of language-specific resources; but you may 
 
 Simply edit the files in `revisions/src/text/dialog_**.asm` with your favorite text editor.
 
-If you start from English, 
+If you start from English, to make the localization process easier, the script mentions the speaker name before each dialog line.
 
 > Notes:
 > - There are (almost) no restrictions on the script size. However, if your target language has way more words than English, the dialog files might excess the bank max size (4 Ki each). In that case, you'll probably want to add an extra dialog file, in an unused bank at the end of the ROM.
@@ -92,6 +92,10 @@ Many small localized graphics are scattered in the game:
 - etc.
 
 These are mostly in `revisions/XX/src/gfx/`, and shouldn't be hard to localize.
+
+### Debugging
+
+_TODO: explain how to use the [built-in language debugger](https://tcrf.net/The_Legend_of_Zelda:_Link%27s_Awakening_(Game_Boy)#Text_Debugger)._
 
 ## 3. Advanced modifications
 
