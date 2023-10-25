@@ -6,9 +6,31 @@ _This is a work in progress. Until this guide is completed, you can browse Kelse
 
 ## 1. Setup
 
-### Creating a new localization target
+First, for your new target language, choose a two-letters code (ex. Esperanto -> `EO`)
 
-_TODO: explain how to edit the Makefile_
+### Editing the Makefile
+
+In the Makefile, duplicate the section for your source language. If you're editing the English version, duplicate the French or German version instead.
+
+
+In this new section, replace every mention of your source language with your new language.
+
+You'll typically want to replace:
+- The target name (ex. `azlf.gbc` -> `azleo.gbc`)
+- The language code (ex. `-DLANG=FR` -> `-DLANG=EO`)
+- The path to the directory containing localized resources (ex. `revisions/G0/` -> `revisions/E0`)
+
+> Notes:
+>
+> - These compile flags set header values which aren't displayed in the game: `--non-japanese`, `--title "ZELDA"`, `--game-id "AZLX"`. They might get displayed by some emulators. You can change them, or leave them alone.
+> - If you want, you can change the version. It gets passed to `src/options.asm`.
+> - Once you've verified that everything works, you can delete the azlx-r1_LDFLAGS line. it just fills unused space with garbage data from another language's ROM, to match the checksum of the original release. Same for the filename at the end of the src/main.azlx-r1.o: line.
+
+### Editing src/options.asm**
+
+`src/options.asm` contains (among others) build options relevant to each language.
+
+Copy-paste one of these blocks, and replace the original two-letters language code with your own (ex. `ELIF ("{LANG}" == "FR")` -> `ELIF ("{LANG}" == "EO")`).
 
 ## 2. Translation
 
