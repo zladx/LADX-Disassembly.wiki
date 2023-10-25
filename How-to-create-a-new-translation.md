@@ -12,7 +12,6 @@ First, for your new target language, choose a two-letters code (ex. Esperanto ->
 
 In the Makefile, duplicate the section for your source language. If you're editing the English version, duplicate the French or German version instead.
 
-
 In this new section, replace every mention of your source language with your new language.
 
 You'll typically want to replace:
@@ -32,21 +31,81 @@ You'll typically want to replace:
 
 Copy-paste one of these blocks, and replace the original two-letters language code with your own (ex. `ELIF ("{LANG}" == "FR")` -> `ELIF ("{LANG}" == "EO")`).
 
+### Copying language-specific resources
+
+Go to the `revisions/` folder, and duplicate a directory (ex. `revisions/F0` -> `revisions/E0`).
+
+If you're translating from English, you can then copy the dialog files from `src/text/*.asm` to `revisions/E0/src/text/`: this will make a good base to work on.
+
+> Notes:
+>
+> - Even if you start from the English translation, basing your `revisions/XX` folder on an existing one will give you a good idea of the different elements to localize.
+
+### Compiling
+
+Now `make azleo.gbc` should compile without errors. Let's get translating!
+
 ## 2. Translation
+
+### General structure
+
+The source-code uses several ways to localize content:
+
+- **Language-specific resources**. These are files in the `revisions/XX/` folders. A file present in the proper `revisions/` folder  automatically **override** the same file in the main source code. This is the main way to translate text or graphics.
+- **Compile-time options.** These are the options declared in `src/options.asm`. It tunes a localized version in a specific way.
+- **Ifdefs statements.** These are `IF "{LANG}" == "XX"` statements in the assembly code files. They allow for a lot of fine tuning, but can get messy if used too much.
+
+A localization will mostly make use of language-specific resources; but you may find the need to use the other available mechanisms.
 
 ### Translating the main script
 
+Simply edit the files in `revisions/src/text/dialog_**.asm` with your favorite text editor.
+
+If you start from English, 
+
+> Notes:
+> - There are (almost) no restrictions on the script size. However, if your target language has way more words than English, the dialog files might excess the bank max size (4 Ki each). In that case, you'll probably want to add an extra dialog file, in an unused bank at the end of the ROM.
+
 ### Translating the end credits
+
+_TODO_
 
 ### Translating the menus
 
-### Translating the shop signs
+The menus (file selection, name picker, save screen, game over, etc.) do not use strings stored as text. Instead they use directly tilemaps referencing the font tiles.
+
+This means you'll need to:
+- translate the menu tiles (in `src/gfx/menus/*.png`),
+- then edit the tilemap for the different menus (in `src/data/backgrounds/menu_*.tilemap.encoded).
+
+See `src/data/backgrounds/README.txt` for how to decode the tilemaps, edit them, and re-encode them.
+
+> Notes:
+> - You can also do binary hacking instead, and edit the raw encoded commands of the tilemaps. Depending on your programming background, this may be easier than setting up a tilemap editor.
+
+### Translating the other graphics
+
+Many small localized graphics are scattered in the game:
+- Shop signs,
+- Map legend,
+- Printing UI,
+- etc.
+
+These are mostly in `revisions/XX/src/gfx/`, and shouldn't be hard to localize.
 
 ## 3. Advanced modifications
 
 ### Adding new characters to the dialogs font
 
+The main font is stored in src/gfx/fonts/font.cgb.png.
+
+You'll then need 
+
+_TODO: expand on this._
+
 ### Adding new characters to the player name selection screen
+
+_TODO_
 
 ### Using the built-in diacritics support
 
