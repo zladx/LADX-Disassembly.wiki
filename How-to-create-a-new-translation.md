@@ -78,7 +78,7 @@ The menus (file selection, name picker, save screen, game over, etc.) do not use
 
 This means you'll need to:
 - translate the menu tiles (in `src/gfx/menus/*.png`),
-- then edit the tilemap for the different menus (in `src/data/backgrounds/menu_*.tilemap.encoded).
+- then edit the tilemap for the different menus (in `src/data/backgrounds/menu_*.tilemap.encoded`).
 
 See `src/data/backgrounds/README.txt` for how to decode the tilemaps, edit them, and re-encode them.
 
@@ -93,7 +93,7 @@ Many small localized graphics are scattered in the game:
 - Printing UI,
 - etc.
 
-These are mostly in `revisions/XX/src/gfx/`, and shouldn't be hard to localize.
+These are mostly in `revisions/XX/src/gfx/`, and shouldn't be hard to localize: just edit the relevant PNG file.
 
 ### Debugging
 
