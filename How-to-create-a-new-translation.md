@@ -52,7 +52,7 @@ Now `make azleo.gbc` should compile without errors. Let's get translating!
 The source-code uses several ways to localize content:
 
 - **Language-specific resources**. These are files in the `revisions/XX/` folders. A file present in the proper `revisions/` folder  automatically **override** the same file in the main source code. This is the main way to translate text or graphics.
-- **Compile-time options.** These are the options declared in `src/options.asm`. It tunes a localized version in a specific way.
+- **Compile-time options.** These are the options declared in `src/options.asm`. They tune a localized version in a specific way.
 - **Ifdefs statements.** These are `IF "{LANG}" == "XX"` statements in the assembly code files. They allow for a lot of fine tuning, but can get messy if used too much.
 
 A localization will mostly make use of language-specific resources; but you may find the need to use the other available mechanisms.
@@ -64,7 +64,9 @@ Simply edit the files in `revisions/src/text/dialog_**.asm` with your favorite t
 If you start from English, to make the localization process easier, the script mentions the speaker name before each dialog line.
 
 > Notes:
-> - There are (almost) no restrictions on the script size. However, if your target language has way more words than English, the dialog files might excess the bank max size (4 Ki each). In that case, you'll probably want to add an extra dialog file, in an unused bank at the end of the ROM.
+> - There are (almost) no restrictions on the script size. However, if your target language has way more words than English, the dialog files might excess the bank max size (4 Ki each). In that case, you'll probably want to add an extra dialog file.
+>   
+>   Try to use `dialog5.asm` first (it is only used in the Japanese version, and is empty in all other locales, but the space is available). Otherwise, add another file in an unused bank at the end of the ROM.
 
 ### Translating the end credits
 
