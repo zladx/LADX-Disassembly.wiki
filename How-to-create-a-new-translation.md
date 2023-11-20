@@ -119,11 +119,22 @@ _TODO: explain how to do this._
 
 ### Using the built-in diacritics support
 
-The text engine supports the display of two different diacritics above the letters.
+The text engine supports the display of two different diacritics above the letters. By default, the Japanese version uses these for dakuten, and the German version for _ümlauts_. Enabling diacritics can be useful either to display _real_ diacritics above a letter (like `~`), or to display a letter or symbol to tall to fit in a single tile.
 
 Compile with `__DIACRITICS_SUPPORT__ = TRUE` to enable support for diacritics.
 
-_TODO: explain how to edit the base diacritics_
+By default, two diacritics are available. To use them, you should:
+
+1. **Tweak the diacritic graphics** to suit your needs.
+
+    The diacritic tiles are stored three times, in three different tilesets:
+    * `inventory_overworld_items.dmg/cgb`,
+    * `inventory_indoor_items.cgb`,
+    * `ending_1.cgb` (in the middle of the water splash tiles)
+
+2. **Edit the charmap**, to select which diacritic should be displayed over which letter.
+
+    For this refer to the localized `CodepointToDiacritic` in `codepoints_to_diacritic.asm`.
 
 ### Adding extra diacritics
 
