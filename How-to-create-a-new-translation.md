@@ -138,7 +138,14 @@ By default, two diacritics are available. To use them, you should:
 
 ### Adding extra diacritics
 
-_TODO: point to the "Zelda: turbo français" mod that hacks the code to add a third diacritic._
+Adding extra diacritics (to have more than the two available slots) is doable, but requires a bit more tweaking.
+
+If you need more than two diacritics, you'll need to:
+- Edit the assembly code that uses `CodepointToDiacritic`, so that it can handle values other than 0, 1 and 2;
+- Add the new diacritic tile in a tileset, picking one that is always loaded when a dialog is present (not a lot of space is available there),
+- Add the new diacritic to the credits tileset (to use it in the Windfish dialog, if you ever need it).
+
+The "Link's Awakening: Turbo Français" mod adds a new diacritic by swapping dynamically a tile used in the inventory. You can have a look at the [diacritics-swapping commits](https://github.com/kemenaran/LADX-Disassembly/commits/turbo-francais-mod) – or find another solution; other ways are probably possible.
 
 ## 4. Reference projects
 
