@@ -153,4 +153,5 @@ Here are some localization projects based on the disassembly. You can look at th
 
 - Link's Awakening Norvegian translation (by @Tobiasvl): https://github.com/tobiasvl/zelda-links-awakening-NO
 - Link's Awakening: Turbo Français mod (by @kemenaran): https://github.com/kemenaran/LADX-Disassembly/tree/turbo-francais-1.2
-- _TODO: add the Toki Pona translation_
+- Link's Awakening Toki Pona translation (by @KelseyHigham):
+https://github.com/KelseyHigham/LADX-Disassembly/tree/toki-pona
