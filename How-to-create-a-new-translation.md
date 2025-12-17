@@ -2,7 +2,7 @@ Although Link’s Awakening was released in four different languages (Japanese, 
 
 Usually these translations resorted on binary hacking, Having a disassembly makes translating the game much easier.
 
-_This is a work in progress. Until this guide is completed, you can also browse Kelsey's [translation guide](https://gist.github.com/KelseyHigham/06d91c96c542f3a3f16360934245774e) and [notes](https://gist.github.com/KelseyHigham/259d82d89be8a93c7f534d3b029a8d30)._
+_This is a work in progress. Until this guide is completed, you can also browse Kelly's [translation guide](https://gist.github.com/wasokeli/06d91c96c542f3a3f16360934245774e) and [notes](https://gist.github.com/wasokeli/259d82d89be8a93c7f534d3b029a8d30)._
 
 ## 1. Setup
 
@@ -153,5 +153,5 @@ Here are some localization projects based on the disassembly. You can look at th
 
 - Link's Awakening Norvegian translation (by @Tobiasvl): https://github.com/tobiasvl/zelda-links-awakening-NO
 - Link's Awakening: Turbo Français mod (by @kemenaran): https://github.com/kemenaran/LADX-Disassembly/tree/turbo-francais-1.2
-- Link's Awakening Toki Pona translation (by @KelseyHigham):
-https://github.com/KelseyHigham/LADX-Disassembly/tree/toki-pona
+- Link's Awakening Toki Pona translation (by @wasokeli):
+https://github.com/wasokeli/LADX-Disassembly/tree/toki-pona
