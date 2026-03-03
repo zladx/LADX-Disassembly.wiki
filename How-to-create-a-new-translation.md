@@ -33,9 +33,9 @@ Copy-paste one of these blocks, and replace the original two-letters language co
 
 ### Copying language-specific resources
 
-Go to the `revisions/` folder, and duplicate a directory (ex. `revisions/F0` -> `revisions/E0`).
+The main folders just contain the English text and graphics. For French, German and Japanese, go into the `revisions/` folder, and duplicate a directory (ex. `revisions/F0` -> `revisions/E0`).
 
-If you're translating from English, you can then copy the dialog files from `src/text/*.asm` to `revisions/E0/src/text/`: this will make a good base to work on.
+If you're translating from English, you can then copy the English dialog files from `src/text/*.asm` to `revisions/E0/src/text/`: this will make a good base to work on.
 
 > Notes:
 >
@@ -74,7 +74,7 @@ _TODO_
 
 ### Translating the menus
 
-The menus (file selection, name picker, save screen, game over, etc.) do not use strings stored as text. Instead they use directly tilemaps referencing the font tiles.
+The menus (file selection, name picker, save screen, game over, etc.) do not use strings stored as text. Instead they use tilemaps directly referencing the font tiles.
 
 This means you'll need to:
 - translate the menu tiles (in `src/gfx/menus/*.png`),
@@ -99,19 +99,34 @@ These are mostly in `revisions/XX/src/gfx/`, and shouldn't be hard to localize: 
 
 _TODO: explain how to use the [built-in language debugger](https://tcrf.net/The_Legend_of_Zelda:_Link%27s_Awakening_(Game_Boy)#Text_Debugger)._
 
-## 3. Advanced modifications
+## 3. Alphabet Modifications
 
 ### Adding new characters to the dialogs font
 
-The main font is stored in `src/gfx/fonts/font.cgb.png`. You can add new characters in the space available.
+If you use a character like ë which is not available in whatever language version of the game you are editing without editing the charmap (Character Map) file, you will see an **unmapped character error** when making the file and when playing the file that missing character will appear as a r**andom garbled tile**.
 
-You'll then need to edit the dialogs charmap to be able to use your need character in the script (see `src/constants/charmaps/dialogs.asm`).
+The main font is stored as a graphic in `src/gfx/fonts/font.cgb.png`. You can add new characters in the space available. They are stored in hexadecimal order, meaning after A1 would be A2, etc, which is how you know the tile number for any new characters drawn into a blank space. Then open the dialogs charmap (`src/constants/charmaps/dialogs.asm`). You will see lines of code like this
+
+`charmap "a", $61`
+
+This means when you type the letter a into dialog, the tile $61 from the dialog text alphabet graphic will be printed (appear) on the game screen.
+
+You can map multiple different letters to the same tile, which is useful to accommodate for keyboard differences between translators, for example:
+
+`charmap "'", $5E
+charmap "’", $5E`
+
+Now typing either the American or European apostrophe will both produce the same apostrophe tile in the game, instead of one producing the apostrophe and the other producing a garbled tile.
+
+You can also map multiple characters to a tile, for example **oe** could map to the **ö** tile, as we see in examples like charmap `"<flower>", $d9`
 
 _TODO: expand on this._
 
 ### Adding new characters to the player name selection screen
 
-The charmap is a little different: you'll need to to edit `src/constants/charmaps/name_entry.asm`.
+The name your character screen draws its info from separate files compared to the dialog.
+
+You'll need to to edit `src/constants/charmaps/name_entry.asm`.
 
 You'll also need to add your new characters to the tilemap of the name picker menu.
 
@@ -119,11 +134,13 @@ _TODO: explain how to do this._
 
 ### Using the built-in diacritics support
 
-The text engine supports the display of two different diacritics above the letters. By default, the Japanese version uses these for dakuten, and the German version for _ümlauts_. Enabling diacritics can be useful either to display _real_ diacritics above a letter (like `~`), or to display a letter or symbol to tall to fit in a single tile.
+Diacritics, also known as accent marks, dakuten, and umlauts, can be added to the tops of letters without requiring them to have their own special letter drawn in the alphabet graphics. This can save a lot of letter space on your alphabet map. For example, tiles for e, a, o, u, i, ¨ would only take 6 alphabet tiles, instead of tiles for e, ë, a, ä, o, ö, u, ü, i, ï taking up 10 alphabet tiles.
+
+The default Japanese and German games use these features. Diacritics can also be used to display a letter or symbol (emoji, et cetera) which would normally be too tall to fit in a single tile.
 
 Compile with `__DIACRITICS_SUPPORT__ = TRUE` to enable support for diacritics.
 
-By default, two diacritics are available. To use them, you should:
+As the original Japanese has two different diacritics ( ゛and ° ), the code originally has support for two different options you can make look like whatever you want. To use them, you should:
 
 1. **Tweak the diacritic graphics** to suit your needs.
 
@@ -145,7 +162,7 @@ If you need more than two diacritics, you'll need to:
 - Add the new diacritic tile in a tileset, picking one that is always loaded when a dialog is present (not a lot of space is available there),
 - Add the new diacritic to the credits tileset (to use it in the Windfish dialog, if you ever need it).
 
-The "Link's Awakening: Turbo Français" mod adds a new diacritic by swapping dynamically a tile used in the inventory. You can have a look at the [diacritics-swapping commits](https://github.com/kemenaran/LADX-Disassembly/commits/turbo-francais-mod) – or find another solution; other ways are probably possible.
+The "Link's Awakening: Turbo Français" mod adds a new diacritic by dynamically swapping a tile used in the inventory. You can have a look at the [diacritics-swapping commits](https://github.com/kemenaran/LADX-Disassembly/commits/turbo-francais-mod) – or find another solution; other ways are probably possible.
 
 ## 4. Reference projects
 
