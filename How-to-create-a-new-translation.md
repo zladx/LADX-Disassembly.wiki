@@ -172,3 +172,4 @@ Here are some localization projects based on the disassembly. You can look at th
 - Link's Awakening: Turbo Français mod (by @kemenaran): https://github.com/kemenaran/LADX-Disassembly/tree/turbo-francais-1.2
 - Link's Awakening Toki Pona translation (by @wasokeli):
 https://github.com/wasokeli/LADX-Disassembly/tree/toki-pona
+- Link's Awakening Scots translation (by @0r4ng35): https://www.romhacking.net/translations/7772/
