@@ -105,7 +105,21 @@ _TODO: document usage of `wBGMapToLoad`_
 
 ### 2.6 Animated tiles
 
-_TODO_
+<img width="32" height="448" alt="animated_tiles w32 cgb" src="https://github.com/user-attachments/assets/be101655-1605-45ae-9a71-c2ecf13118d1" align="right" />
+
+Some elements of the background can be animated, by pointing the graphics to a tile whose graphics will change with time. _TODO: Examples_
+
+The engine reserves 4 tiles that can be animated. Tile animations are [specified by constants](https://github.com/zladx/LADX-Disassembly/blob/main/src/constants/animated_tiles.asm), that specify:
+- The animation frames,
+
+  _See animation frames as defined by the game on the right,_
+- A timing function.
+
+  _Animations differs by speed (slow or fast) and timing (torches seems flickery, while flowers animate smoothly)._
+
+Each animation is 4 frames long.
+
+The tiles are animated by actually updating the tile pixels in VRAM during V-Blank. Copying that many pixels is way slower than updating the background tile index to the tile id of the next frame, but it saves precious VRAM space, as it doesn't require all the animations frames to be loading in VRAM at once.
 
 ## 3. Rooms
 
